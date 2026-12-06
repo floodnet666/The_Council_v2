@@ -1,0 +1,10 @@
+date,city,product,quantity,revenue
+2020-05-10,  São   Paulo  ,  Vodka  Premium ,10,"$1,200.50"
+05/15/2020,SAO PAULO,VODKA PREMIUM,5,$600.00
+2020-09-20,são paulo,Rum Branco,8,$300.00
+2020-06-01,Des Moines,  Vodka  Premium ,12,"$1,000.00"
+07/12/2020,DES MOINES,Rum Branco,20,"$1,500.00"
+2020-08-05,  Des  Moines ,Gin Seco,3,-50.00
+not_a_date,N/A,NULL,erro,N/A
+,   ,-,4,$400.00
+2020-08-18,#N/A,None,None,erro

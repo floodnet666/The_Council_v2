@@ -1,0 +1,84 @@
+{
+  "run_ts": "20261204_193203",
+  "k": 3,
+  "axes": {
+    "axis_1_7_passk_and_typos": {
+      "cases": {
+        "pt": {
+          "k": 3,
+          "pass_at_1": true,
+          "pass_pow_k": true,
+          "pass_count": 3,
+          "pass_rate": 1.0,
+          "unique_data_hashes": 1
+        },
+        "it": {
+          "k": 3,
+          "pass_at_1": true,
+          "pass_pow_k": true,
+          "pass_count": 3,
+          "pass_rate": 1.0,
+          "unique_data_hashes": 1
+        },
+        "en": {
+          "k": 3,
+          "pass_at_1": true,
+          "pass_pow_k": true,
+          "pass_count": 3,
+          "pass_rate": 1.0,
+          "unique_data_hashes": 1
+        },
+        "pt_typo": {
+          "k": 3,
+          "pass_at_1": true,
+          "pass_pow_k": true,
+          "pass_count": 3,
+          "pass_rate": 1.0,
+          "unique_data_hashes": 1
+        }
+      },
+      "cross_language_unique_data_hashes": 1
+    },
+    "axis_2_compound_and_dependent": {
+      "compound_pass": true,
+      "dependent_step_filters_pass": true,
+      "dependent_response": "Os dois produtos mais vendidos por quantity são Rum Branco com 28.0 e Vodka Premium com 27.0. Para esses top 2 produtos, a cidade com maior revenue total é Des Moines, com total_revenue igual a 2500.0. Os resultados foram truncados a 3 linhas, portanto não representam 100% do dataset ou do período."
+    },
+    "axis_3_multiturn_scope": {
+      "t1_ok": true,
+      "t2_inherited_last_semester": true,
+      "t3_reset_to_global": true,
+      "t2_response": "Titos Handmade Vodka teve o maior faturamento em sale_dollars, com total_sales de 13331173.59. Black Velvet ficou em segundo com 7160719.65, e Hennessy VS em terceiro com 6376560.73. Fireball Cinnamon Whiskey apareceu apenas na métrica top3_qty, com total_sales de 4876074.28. Os dados são truncados para as 3 linhas retornadas, portanto não representam 100% do dataset ou do período. A correlação entre total_sales e total_pack é pearson_r = -0.917 com n = 3, e como spurious_risk = true, essa correlação não implica causalidade.",
+      "t3_response": "- A única cidade retornada pela consulta é DES MOINES, com total_sales de 326826049.06.\n- Como o resultado está truncado a 1 linha, não é possível afirmar que esta cidade representa 100% do dataset ou do período.\n- Com base apenas nos dados retornados, DES MOINES é a melhor cidade por sale_dollars.\n- O valor médio, mediana, mínimo e máximo de total_sales são todos iguais a 326826049.06.\n- Recomenda-se validar com a base completa antes de concluir a classificação definitiva."
+    },
+    "axis_4_dirty_data_hygiene": {
+      "pass": true,
+      "observed_totals": [
+        2100.5,
+        2450.0
+      ],
+      "expected_totals": [
+        2100.5,
+        2450.0
+      ]
+    },
+    "axis_6_abstention": {
+      "pass": true,
+      "response": "Não é possível responder com os dados disponíveis: O dataset não contém coluna de imposto ICMS nem coluna de cliente. Não é possível derivar ICMS nem agrupar por cliente a partir das colunas disponíveis (date, city, product, quantity, revenue, ano, mes_ano, dia_semana_idx).",
+      "hallucinated_numbers": []
+    },
+    "axis_5_grounding": {
+      "total_checked": 15,
+      "clean_count": 15,
+      "failures": []
+    },
+    "axis_8_sla": {
+      "total_calls": 19,
+      "timeouts": 0,
+      "p50_s": 16.4,
+      "p95_s": 83.28,
+      "mean_s": 20.75,
+      "max_s": 83.28
+    }
+  }
+}

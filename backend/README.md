@@ -1,108 +1,82 @@
-# The Council v2.0 - Backend
+# The Council 2.0 — Backend
 
-Sistema de análise de dados com agentes AI autônomos e análises determinísticas.
-
----
-
-## 🎯 Visão Geral
-
-The Council v2.0 é um sistema multi-agente que combina:
-- **LLM (Ollama)** para roteamento e explicações
-- **Polars** para análises determinísticas de alta performance
-- **LangGraph** para orquestração de agentes
-- **FastAPI** para API REST
+Núcleo Python multi-agente de análise de dados determinística com **FastAPI**, **LangGraph**, **Polars IR**, **THX-01 (CPU)**, **FAISS RAG** e **`llama-server.exe` (`llama.cpp`)**.
 
 ---
 
-## 🚀 Quick Start
+## Visão Geral
 
-### 1. Instalar Dependências
+- **Orquestração**: `LangGraph` + `AsyncSqliteSaver` (`backend/workflow/graph.py`, `state.py`) com 6 agentes (`router`, `analyst`, `designer`, `librarian`, `reporting`, `general`) e nó `reflection`.
+- **Execução Determinística**: `QueryPlan` / `CompositeQueryPlan` compilados diretamente em `pl.LazyFrame` (`polars >= 1.36.1`, `engine="streaming"`).
+- **Inferência Local**: `LlamaCppClient` assíncrono (`httpx`) falando com `llama-server.exe` (`MiniCPM5-15B-A2.5B-IQ4_XS` por padrão) via JSON Schema / GBNF.
+- **Camada de Decisão em CPU**: `DecisionEngine` (`doofz/THX-01` em CPU, `0 MB` VRAM + poda léxica `<2ms` tolerante a typos).
+- **Visualização**: `ChartMapper` + `DesignerAgent` cobrindo **12 tipos de gráfico Plotly** (`bar`, `horizontal_bar`, `grouped_bar`, `stacked_bar`, `line`, `area`, `pie`, `donut`, `scatter`, `histogram`, `box`, `heatmap`).
+
+---
+
+## Inicialização Rápida
+
+### 1. Instalar Dependências (Python `>= 3.11` via `uv`)
 ```bash
+cd backend
 uv sync
 ```
 
-### 2. Iniciar Ollama
-```bash
-ollama run hf.co/mradermacher/gemma-4-E2B-it-uncensored-GGUF:Q8_0
+### 2. Configurar `.env`
+Copie `.env.example` para `.env` e ajuste se necessário:
+```env
+LLAMA_BASE_URL=http://127.0.0.1:8089
+LLAMA_MODEL=MiniCPM5-15B-A2.5B-IQ4_XS
+LLAMA_ENABLE_THINKING=true
+LLAMA_USE_GBNF=0
+LLAMA_TIMEOUT_S=90.0
+REQUEST_TIMEOUT_S=120.0
+PORT=8000
+DATABASE_URL=the_council.db
+UPLOAD_DIR=uploads
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 ```
 
-### 3. Iniciar Backend
-```bash
+### 3. Iniciar `llama-server.exe` e Backend
+```powershell
+# Na raiz do repositório:
+.\scripts\start_llama_council.ps1
+
+# Em outro terminal (ou use scripts\launch_the_council.bat):
+cd backend
 uv run main.py
 ```
-
-Servidor: `http://localhost:8000`
-
----
-
-## 📊 Funcionalidades Principais
-
-### ⭐ Análises Determinísticas (QueryEngine)
-```
-"Qual o total de vendas?"        → Agregação
-"Vendas por categoria"           → Group By
-"Mostre estatísticas"            → Describe
-"Top 10 produtos"                → Top N
-```
-
-**Performance**: 50-100ms (vs 5-10s com LLM puro)
-
-### 📚 Base de Conhecimento (LibrarianAgent)
-```
-"Como fazer group by no Polars?"
-```
-
-### 💬 Conversação Geral
-```
-"Olá, como você está?"
-```
+API disponível em `http://127.0.0.1:8000` (`GET /`, `GET /health`, `POST /upload`, `POST /chat`).
 
 ---
 
-## 🧪 Testes
+## Testes & Qualidade
 
+### Suíte Offline (`pytest`, sem necessidade de GPU/servidor LLM)
 ```bash
-uv run test_query_engine.py    # Teste completo
-uv run test_simple_query.py    # Teste rápido
-uv run test_analyst_e2e.py     # End-to-end
+cd backend
+$env:THX01_ENABLED="0"
+uv run pytest tests/test_p0_p1_fixes.py tests/test_polars_ir_engine.py tests/test_llama_engine_and_workflow.py tests/test_relative_dates_and_language.py tests/test_composite_and_decision_engine.py tests/test_dirty_data_and_reliability_suite.py tests/test_chart_10_types_suite.py tests/test_universal_ingestion.py tests/test_data_engine_property.py
+```
+
+### Linting
+```bash
+uvx ruff check --select F,E9,B .
+```
+
+### Benchmarks Ao Vivo (requer `llama-server.exe` em `:8089` e backend em `:8000`)
+```bash
+uv run python scripts/run_ir_model_benchmark.py
+uv run python scripts/run_reliability_benchmark.py --k 3
+uv run python scripts/run_chart_10_types_benchmark.py
 ```
 
 ---
 
-## 📖 Documentação
+## Documentação Relacionada
 
-- **[USAGE_GUIDE.md](USAGE_GUIDE.md)** - Como usar
-- **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** - Resumo técnico
-- **[CHANGELOG_QUERY_ENGINE.md](CHANGELOG_QUERY_ENGINE.md)** - Mudanças
-
----
-
-## 🏗️ Arquitetura
-
-```
-Frontend → FastAPI → LangGraph → Agentes
-                                    ↓
-                            QueryEngine (Polars)
-```
-
-**Agentes**:
-- **RouterAgent**: Roteia queries
-- **AnalystAgent**: Análise de dados (+ QueryEngine)
-- **LibrarianAgent**: RAG com docs Polars
-- **DesignerAgent**: Visualizações
-- **GeneralAgent**: Conversação
-
----
-
-## 📈 Performance
-
-| Operação | QueryEngine | LLM | Melhoria |
-|----------|-------------|-----|----------|
-| Agregação | 50ms | 5s | **100x** |
-| Group By | 100ms | 8s | **80x** |
-
----
-
-**Status**: ✅ Produção  
-**Versão**: 2.0.0  
-**Data**: 2025-12-11
+- [Arquitetura Técnica](../ARCHITECTURE.md)
+- [Guia de Uso](USAGE_GUIDE.md)
+- [Status de Implementação](IMPLEMENTATION_STATUS.md)
+- [Índice de Código](../docs/code_index.md)
+- [Otimização Polars](../docs/polars_optimization.md)

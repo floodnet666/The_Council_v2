@@ -1,413 +1,112 @@
-# 📖 Guia de Uso - QueryEngine e AnalystAgent
+# Guia de Uso — The Council 2.0 Backend
 
-## 🎯 Visão Geral
-
-O **QueryEngine** permite executar análises determinísticas em DataFrames Polars sem depender de LLM para cálculos. O **AnalystAgent** usa o QueryEngine para fornecer respostas rápidas, precisas e estruturadas.
+Este guia descreve como interagir com a API HTTP e os motores determinísticos do **The Council 2.0** (`PolarsCompiler`, `QueryPlan` / `CompositeQueryPlan`, `DataEngine`, `ChartMapper` e `AnalystAgent`).
 
 ---
 
-## 🚀 Como Usar
+## 1. Fluxo HTTP Principal
 
-### 1. Queries Analíticas (Usa QueryEngine)
-
-O sistema detecta automaticamente queries analíticas e usa o QueryEngine:
-
-#### Agregações
+### Upload de Dataset (`POST /upload`)
+Aceita arquivos `.csv` e `.parquet` (extensão validada e nome sanitizado):
+```bash
+curl -X POST http://127.0.0.1:8000/upload \
+  -F "file=@vendas.csv"
 ```
-✅ "Qual o total de valor?"
-✅ "Qual a média de quantidade?"
-✅ "Quantos registros existem?"
-✅ "Qual o valor máximo?"
-✅ "Qual o valor mínimo?"
+Retorna o caminho salvo (`file_path`) para uso em `/chat`.
+
+### Consulta Analítica / Visual / RAG (`POST /chat`)
+```bash
+curl -X POST http://127.0.0.1:8000/chat \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": "Top 5 produtos por receita nos últimos 6 meses em gráfico de barras horizontais",
+    "session_id": "sessao-01",
+    "file_path": "uploads/vendas.csv"
+  }'
 ```
 
-**Resposta**:
+**Estrutura da Resposta:**
 ```json
 {
-  "query_type": "aggregation",
-  "operation": "sum",
-  "results": {"valor_sum": 6050},
-  "columns_analyzed": ["valor"]
+  "response": "Texto analítico fluido no idioma da pergunta (sem vazamento de JSON).",
+  "visual_data": [{"product": "...", "total_revenue": 12345.67}],
+  "visual_config": {
+    "chart_type": "horizontal_bar",
+    "x_axis": "product",
+    "y_axis": "total_revenue",
+    "orientation": "h",
+    "x_scale": "linear",
+    "y_scale": "category",
+    "title": "..."
+  },
+  "status": "success"
 }
-+ Explicação do LLM
 ```
 
-#### Group By (Agrupamentos)
-```
-✅ "Total por categoria"
-✅ "Vendas por tipo"
-✅ "Agrupar por região"
-✅ "Faturamento por produto"
-```
-
-**Resposta**:
-```json
-{
-  "query_type": "group_by",
-  "group_column": "categoria",
-  "results": [
-    {"categoria": "A", "count": 3, "valor_sum": 1500},
-    {"categoria": "B", "count": 2, "valor_sum": 800}
-  ]
-}
-+ Explicação do LLM
-```
-
-#### Estatísticas Descritivas
-```
-✅ "Mostre estatísticas"
-✅ "Resumo dos dados"
-✅ "Describe dataset"
-✅ "Overview dos dados"
-```
-
-**Resposta**:
-```json
-{
-  "query_type": "describe",
-  "row_count": 100,
-  "numeric_stats": {
-    "valor": {
-      "mean": 756.25,
-      "median": 350.0,
-      "std": 703.42,
-      "min": 180.0,
-      "max": 2000.0
-    }
-  }
-}
-+ Explicação do LLM
-```
-
-#### Top N
-```
-✅ "Top 10 maiores valores"
-✅ "5 menores quantidades"
-✅ "Melhores produtos"
-✅ "Piores vendas"
-```
-
-**Resposta**:
-```json
-{
-  "query_type": "top_n",
-  "n": 10,
-  "sort_column": "valor",
-  "descending": true,
-  "results": [...]
-}
-+ Explicação do LLM
-```
+### Saúde do Serviço (`GET /health`)
+Verifica disponibilidade do FastAPI e conectividade com `llama-server.exe`.
 
 ---
 
-### 2. Queries Exploratórias (Usa LLM)
+## 2. Tipos de Consulta Suportados
 
-Queries que não são analíticas usam o comportamento original:
+### Análises Simples (`QueryPlan`)
+- **Agregações & KPIs**: `"Qual o total de receita e a média de unidades vendidas?"`
+- **Agrupamentos & Top-N**: `"Top 3 produtos no último semestre por quantidade de vendas"` (usa `last_n_months` sobre bounds globais do dataset)
+- **Correlação de Pearson**: `"Qual a correlação entre preço unitário e unidades vendidas?"` (`op="corr"`, com `spurious_risk` no `StatsDossier`)
+- **Higiene de Dados Sujos**: sentinelas (`N/A`, `NULL`, `-`, `#N/A`), células vazias (`is_not_null`), formatos mistos de data e consolidação automática de caixa/acentos (`'Des Moines'` + `'DES MOINES'`).
 
-```
-✅ "O que você pode me dizer sobre esses dados?"
-✅ "Que insights você sugere?"
-✅ "Como posso analisar isso?"
-```
+### Consultas Compostas e Dependentes (`CompositeQueryPlan`)
+- **Comparação de rankings**: `"Os top 5 produtos mais vendidos correspondem aos top 5 com maior valor de vendas? Qual a melhor cidade?"`
+- **Subqueries dependentes (`step_filters`)**: `"Para os top 3 produtos em volume, qual o faturamento mensal de cada um?"`
 
-**Resposta**: Análise textual do LLM baseada no summary dos dados
+### Abstenção Estruturada (`unanswerable_reason`)
+Quando a pergunta exige colunas inexistentes ou não deriváveis (ex.: imposto ICMS ausente no schema), o sistema se abstém explicitamente no idioma do usuário em vez de alucinar métricas.
+
+### 12 Tipos de Gráficos Plotly
+Basta solicitar o formato desejado na pergunta (em PT, EN, IT, ES, FR ou DE):
+- `bar`, `horizontal_bar`, `grouped_bar`, `stacked_bar`
+- `line`, `area` (ordenação cronológica ascendente automática)
+- `pie`, `donut`
+- `scatter`, `histogram`, `box` (guarda Stage B preserva linhas brutas para quartis/distribuição), `heatmap`
+
+### Relatórios Executivos & RAG
+- **Relatórios (`ReportingAgent`)**: `"Gere um relatório executivo das análises feitas nesta sessão"` (consome o `ArtifactStore`).
+- **Documentação Técnica (`LibrarianAgent`)**: `"Como fazer rolling mean no Polars?"` (busca vetorial FAISS).
 
 ---
 
-## 🔧 Uso Programático
+## 3. Uso Programático Direto (`DataEngine` + `PolarsCompiler`)
 
-### Exemplo 1: Usar QueryEngine Diretamente
-```python
-import polars as pl
-from engines.query_engine import QueryEngine
-
-# Criar DataFrame
-df = pl.DataFrame({
-    "categoria": ["A", "B", "A"],
-    "valor": [100, 200, 150]
-}).lazy()
-
-# Inicializar engine
-engine = QueryEngine(df)
-
-# Executar query
-result = engine.execute_query("Total por categoria")
-
-# Resultado
-print(result)
-# {
-#   "query_type": "group_by",
-#   "group_column": "categoria",
-#   "results": [...]
-# }
-```
-
-### Exemplo 2: Usar AnalystAgent
 ```python
 from engines.data_engine import DataEngine
-from agents.analyst_agent import AnalystAgent
+from engines.polars_compiler import PolarsCompiler
+from schemas.query_plan import AggregationSpec, FilterSpec, QueryPlan, SortSpec
 
-# Inicializar
 data_engine = DataEngine()
-analyst = AnalystAgent(data_engine)
+data_engine.load_data("tests/datasets/chart_benchmark_dataset.csv")
 
-# Carregar dados
-data_engine.load_data("vendas.csv")
-
-# Fazer query
-response = await analyst.run(
-    message="Total de vendas por categoria",
-    active_file="vendas.csv"
+plan = QueryPlan(
+    group_by=["region"],
+    aggregations=[AggregationSpec(column="revenue", op="sum", alias="total_revenue")],
+    filters=[FilterSpec(column="date", op="last_n_months", value=6)],
+    sort_by=[SortSpec(column="total_revenue", descending=True)],
+    limit=5,
+    chart_override="horizontal_bar",
 )
 
-# Resposta contém:
-# ANALYSIS_DATA: {json} + explicação
-```
-
-### Exemplo 3: Parsear Resposta Estruturada
-```python
-response = await analyst.run("Total por categoria", "vendas.csv")
-
-if "ANALYSIS_DATA:" in response:
-    parts = response.split("---")
-    
-    # Extrair JSON
-    data_json = parts[0].replace("ANALYSIS_DATA:", "").strip()
-    data = json.loads(data_json)
-    
-    # Extrair explicação
-    explanation = parts[1].strip() if len(parts) > 1 else ""
-    
-    print("Dados:", data)
-    print("Explicação:", explanation)
+compiler = PolarsCompiler()
+result_df, meta = compiler.execute(data_engine.df, plan)
+print(result_df)
 ```
 
 ---
 
-## 📊 Formato de Resposta
+## 4. Troubleshooting
 
-### Estrutura Geral
-```
-ANALYSIS_DATA:
-{
-  "query_type": "tipo_da_query",
-  "timestamp": "2025-12-11T15:00:00",
-  "original_query": "query original",
-  ... dados específicos do tipo ...
-}
-
----
-
-[Explicação em linguagem natural do LLM]
-1. Key Finding: [principal descoberta]
-2. Details: [detalhes dos resultados]
-3. Insight: [o que isso significa]
-```
-
-### Tipos de Dados por Query Type
-
-#### aggregation
-```json
-{
-  "query_type": "aggregation",
-  "operation": "sum|mean|count|max|min",
-  "results": {"coluna_operacao": valor},
-  "columns_analyzed": ["col1", "col2"]
-}
-```
-
-#### group_by
-```json
-{
-  "query_type": "group_by",
-  "group_column": "categoria",
-  "numeric_column": "valor",
-  "results": [
-    {"categoria": "A", "count": 3, "valor_sum": 1500, "valor_mean": 500}
-  ]
-}
-```
-
-#### describe
-```json
-{
-  "query_type": "describe",
-  "row_count": 100,
-  "column_count": 5,
-  "columns": ["col1", "col2"],
-  "dtypes": {"col1": "Int64", "col2": "String"},
-  "numeric_stats": {
-    "col1": {
-      "mean": 100.0,
-      "median": 95.0,
-      "std": 15.5,
-      "min": 50.0,
-      "max": 200.0,
-      "null_count": 0
-    }
-  }
-}
-```
-
-#### top_n
-```json
-{
-  "query_type": "top_n",
-  "n": 10,
-  "sort_column": "valor",
-  "descending": true,
-  "results": [
-    {"categoria": "A", "valor": 2000},
-    {"categoria": "B", "valor": 1500}
-  ]
-}
-```
-
----
-
-## 🎨 Palavras-Chave Detectadas
-
-### Aggregation
-- `total`, `soma`, `sum`
-- `média`, `average`, `avg`
-- `count`, `contar`, `quantos`
-- `máximo`, `max`
-- `mínimo`, `min`
-
-### Group By
-- `por categoria`, `por tipo`, `por região`
-- `group by`, `agrupar por`
-- `total por`, `soma por`, `média por`
-
-### Describe
-- `estatísticas`, `statistics`
-- `describe`, `resumo`, `summary`
-- `overview`
-
-### Top N
-- `top 10`, `top 5`
-- `melhores`, `piores`
-- `maiores`, `menores`
-- `3 maiores`, `5 menores`
-
----
-
-## ⚡ Performance
-
-### Benchmarks
-- **Agregação simples**: ~50ms
-- **Group by**: ~100ms
-- **Describe**: ~150ms
-- **Top N**: ~80ms
-
-### Cache
-- Queries repetidas: **~1ms** (do cache)
-- Cache é limpo quando DataFrame muda
-
----
-
-## 🐛 Troubleshooting
-
-### Problema: Query não detectada como analítica
-**Solução**: Use palavras-chave explícitas:
-```
-❌ "Mostre vendas"
-✅ "Total de vendas"
-✅ "Vendas por categoria"
-```
-
-### Problema: Coluna errada sendo usada
-**Solução**: QueryEngine usa primeira coluna numérica/categórica. Para especificar:
-```python
-# Futuro: suporte para especificar colunas
-result = engine.execute_query(
-    "Total por categoria",
-    group_column="tipo",
-    agg_column="valor"
-)
-```
-
-### Problema: Erro "No dataframe loaded"
-**Solução**: Certifique-se de carregar dados primeiro:
-```python
-data_engine.load_data("arquivo.csv")
-analyst.run("query", active_file="arquivo.csv")
-```
-
----
-
-## 📚 Exemplos Práticos
-
-### Análise de Vendas
-```python
-# Dataset: vendas.csv
-# Colunas: data, produto, categoria, valor, quantidade
-
-queries = [
-    "Total de vendas",                    # aggregation
-    "Vendas por categoria",               # group_by
-    "Top 10 produtos mais vendidos",      # top_n
-    "Estatísticas de vendas",             # describe
-]
-
-for query in queries:
-    response = await analyst.run(query, "vendas.csv")
-    print(response)
-```
-
-### Análise de Clientes
-```python
-# Dataset: clientes.csv
-# Colunas: id, nome, idade, cidade, valor_total
-
-queries = [
-    "Quantos clientes temos?",            # aggregation (count)
-    "Valor médio por cliente",            # aggregation (mean)
-    "Clientes por cidade",                # group_by
-    "5 maiores clientes",                 # top_n
-]
-```
-
-### Análise Temporal
-```python
-# Dataset: vendas_mensais.csv
-# Colunas: mes, ano, categoria, valor
-
-queries = [
-    "Total de vendas por mês",            # group_by
-    "Média mensal de vendas",             # aggregation
-    "Melhores meses de vendas",           # top_n
-]
-```
-
----
-
-## 🔮 Recursos Futuros
-
-### Em Desenvolvimento
-- ⏳ `filter`: "Vendas onde valor > 1000"
-- ⏳ `time_series`: "Tendência ao longo do tempo"
-- ⏳ `correlation`: "Correlação entre preço e quantidade"
-
-### Planejado
-- 📋 Especificar colunas manualmente
-- 📋 Queries SQL diretas
-- 📋 Joins entre datasets
-- 📋 Persistência de cache
-
----
-
-## 📞 Suporte
-
-Para problemas ou dúvidas:
-1. Verifique este guia
-2. Consulte `IMPLEMENTATION_SUMMARY.md`
-3. Veja exemplos em `test_analyst_e2e.py`
-4. Consulte código em `engines/query_engine.py`
-
----
-
-**Versão**: 2.0.0  
-**Última Atualização**: 2025-12-11  
-**Status**: ✅ Produção
+| Sintoma | Causa Provável | Solução |
+| :--- | :--- | :--- |
+| `CONNECTION_ERROR:` no chat | `llama-server.exe` não está ouvindo na porta `8089` | Execute `scripts\start_llama_council.ps1` ou `scripts\launch_the_council.bat`. |
+| HTTP `400` ao informar `file_path` | Caminho fora das raízes permitidas (`_allowed_data_roots`) | Use `POST /upload` ou caminhos dentro de `uploads/`, `data/` ou `backend/tests/datasets/`. |
+| Timeout em pergunta composta | Tempo acima de `LLAMA_TIMEOUT_S` / `REQUEST_TIMEOUT_S` | O `AnalystAgent` aplica fallback automático para `enable_thinking=False`; ajuste `REQUEST_TIMEOUT_S` em `backend/.env` se necessário. |
+| Testes offline lentos no carregamento | `THX-01` inicializando em CPU durante `pytest` | Defina `THX01_ENABLED=0` ao executar a suíte offline. |

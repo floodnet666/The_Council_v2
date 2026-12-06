@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Council 2.0 — Frontend
 
-## Getting Started
+Interface web interativa em **Next.js 16**, **React 19**, **Tailwind CSS 4** e **Plotly.js 3.3**, desenhada sob a estética *Enterprise Minimalist Dark* com conformidade **WCAG AA** (ver [`PRODUCT.md`](../PRODUCT.md)).
 
-First, run the development server:
+---
+
+## Stack & Componentes
+
+- **Framework**: Next.js `16.0.8` (App Router) + React `19.2.1` + TypeScript `5`.
+- **Visualização**: `plotly.js` `3.3.0` + `react-plotly.js` `2.6.0` (`components/ChartRenderer.tsx` com `buildPlotlySpec` cobrindo 12 tipos: `bar`, `horizontal_bar`, `grouped_bar`, `stacked_bar`, `line`, `area`, `pie`, `donut`, `scatter`, `histogram`, `box`, `heatmap`).
+- **Componentes Principais**:
+  - `app/page.tsx` — layout responsivo com gestão de sessões e drawer móvel (`< md`).
+  - `app/globals.css` — tokens do tema escuro e variáveis tipográficas (`Geist`).
+  - `components/ChatInterface.tsx` — chat analítico com upload CSV/Parquet, atributos ARIA e alvos de toque `>= 44×44px`.
+  - `components/DataTable.tsx` — tabela paginada com proteção para resultados escalares/unitários.
+  - `components/ChartRenderer.tsx` — renderização determinística Plotly a partir de `visual_config` + `visual_data`.
+- **Observabilidade**: `@opentelemetry/api`, `@vercel/otel`, `@sentry/nextjs`.
+
+---
+
+## Comandos
 
 ```bash
+cd frontend
+npm install
+
+# Desenvolvimento (http://localhost:3000)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Checagem de tipos e build de produção
+npx tsc --noEmit
+npm run build
+
+# Lint
+npm run lint
+
+# Testes E2E e acessibilidade (Playwright)
+npx playwright test
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

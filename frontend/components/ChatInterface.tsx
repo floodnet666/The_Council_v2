@@ -196,7 +196,7 @@ export default function ChatInterface() {
                                 <div className="text-sm font-semibold text-zinc-300 mb-1">
                                     {uploading ? "Analyzing..." : "Analyze Data"}
                                 </div>
-                                <div className="text-xs text-zinc-500">
+                                <div className="text-xs text-zinc-400">
                                     {uploading ? "Indexing massive dataset (4.7GB+)..." : "Upload a CSV and get instant insights."}
                                 </div>
                             </button>
@@ -204,7 +204,7 @@ export default function ChatInterface() {
                                 <div className="text-sm font-semibold text-zinc-300 mb-1">
                                     Run Global Audit
                                 </div>
-                                <div className="text-xs text-zinc-500">
+                                <div className="text-xs text-zinc-400">
                                     Analyze 43 linked schemas across regions.
                                 </div>
                             </button>
@@ -249,13 +249,15 @@ export default function ChatInterface() {
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
                         placeholder="Ask The Council..."
-                        className="w-full bg-[var(--color-surface)] border border-[var(--color-glass-border)] rounded-full py-4 pl-12 pr-12 text-white placeholder-gray-600 focus:outline-none focus:border-[var(--color-neon-blue)] transition-colors shadow-lg"
+                        aria-label="Campo de digitação de mensagem"
+                        className="w-full bg-[var(--color-surface)] border border-[var(--color-glass-border)] rounded-full py-4 pl-14 pr-14 text-white placeholder-zinc-400 focus:outline-none focus:border-[var(--color-neon-blue)] transition-colors shadow-lg"
                         disabled={isLoading}
                     />
                     <button
                         onClick={() => !uploading && fileInputRef.current?.click()}
                         disabled={isLoading || uploading}
-                        className={`absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full text-gray-400 transition-colors ${uploading ? 'animate-pulse text-[var(--color-neon-blue)]' : 'hover:text-white'}`}
+                        aria-label="Anexar dataset CSV ou Parquet"
+                        className={`absolute left-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-zinc-400 transition-colors ${uploading ? 'animate-pulse text-[var(--color-neon-blue)]' : 'hover:text-white'}`}
                     >
                         {uploading ? (
                              <div className="w-5 h-5 border-2 border-[var(--color-neon-blue)] border-t-transparent rounded-full animate-spin"></div>
@@ -268,7 +270,8 @@ export default function ChatInterface() {
                     <button
                         onClick={handleSendMessage}
                         disabled={isLoading || !input.trim()}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-[var(--color-neon-blue)] text-black hover:opacity-90 transition-opacity disabled:opacity-50"
+                        aria-label="Enviar mensagem ao The Council"
+                        className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[var(--color-neon-blue)] text-black hover:opacity-90 transition-opacity disabled:opacity-50"
                     >
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18" />

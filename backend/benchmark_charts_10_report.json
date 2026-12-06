@@ -1,0 +1,1790 @@
+{
+  "timestamp": "20261205_075904",
+  "dataset": "e:\\The_Council_v2\\backend\\tests\\datasets\\chart_benchmark_dataset.csv",
+  "passed": 10,
+  "total": 10,
+  "pass_rate": 1.0,
+  "sla": {
+    "p50_s": 11.83,
+    "p95_s": 18.33,
+    "max_s": 18.33
+  },
+  "results": [
+    {
+      "id": "01_bar",
+      "prompt": "Crie um gráfico de barras verticais do total de revenue por region",
+      "expected_type": "bar",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 8.97,
+      "visual_config": {
+        "chart_type": "bar",
+        "x_axis": "region",
+        "y_axis": "total_revenue",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": "v",
+        "barmode": null,
+        "x_scale": "category",
+        "y_scale": "linear",
+        "title": "total_revenue por region"
+      },
+      "row_count": 4,
+      "visual_data": [
+        {
+          "region": "Leste",
+          "total_revenue": 94268.79000000001
+        },
+        {
+          "region": "Norte",
+          "total_revenue": 93085.0
+        },
+        {
+          "region": "Sul",
+          "total_revenue": 64497.84
+        },
+        {
+          "region": "Oeste",
+          "total_revenue": 54386.83
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\01_bar.png"
+    },
+    {
+      "id": "02_horizontal_bar",
+      "prompt": "Mostre um gráfico de barras horizontais do total de revenue por category",
+      "expected_type": "horizontal_bar",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 9.02,
+      "visual_config": {
+        "chart_type": "horizontal_bar",
+        "x_axis": "category",
+        "y_axis": "total_revenue",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": "h",
+        "barmode": null,
+        "x_scale": "linear",
+        "y_scale": "category",
+        "title": "total_revenue por category"
+      },
+      "row_count": 5,
+      "visual_data": [
+        {
+          "category": "Vestuario",
+          "total_revenue": 72028.95
+        },
+        {
+          "category": "Eletronicos",
+          "total_revenue": 64241.51
+        },
+        {
+          "category": "Esportes",
+          "total_revenue": 60439.79
+        },
+        {
+          "category": "Moveis",
+          "total_revenue": 55100.090000000004
+        },
+        {
+          "category": "Alimentos",
+          "total_revenue": 54428.12
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\02_horizontal_bar.png"
+    },
+    {
+      "id": "03_grouped_bar",
+      "prompt": "Plote um gráfico de barras agrupadas do total de revenue por region e channel",
+      "expected_type": "grouped_bar",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 15.96,
+      "visual_config": {
+        "chart_type": "grouped_bar",
+        "x_axis": "region",
+        "y_axis": "total_revenue",
+        "color_by": "channel",
+        "z_axis": null,
+        "orientation": "v",
+        "barmode": "group",
+        "x_scale": "category",
+        "y_scale": "linear",
+        "title": "total_revenue por region (channel)"
+      },
+      "row_count": 12,
+      "visual_data": [
+        {
+          "region": "Sul",
+          "channel": "Loja",
+          "total_revenue": 21708.75
+        },
+        {
+          "region": "Norte",
+          "channel": "Online",
+          "total_revenue": 34677.08
+        },
+        {
+          "region": "Norte",
+          "channel": "Loja",
+          "total_revenue": 39117.69
+        },
+        {
+          "region": "Oeste",
+          "channel": "Loja",
+          "total_revenue": 17171.13
+        },
+        {
+          "region": "Oeste",
+          "channel": "Online",
+          "total_revenue": 23729.65
+        },
+        {
+          "region": "Leste",
+          "channel": "Loja",
+          "total_revenue": 32036.25
+        },
+        {
+          "region": "Oeste",
+          "channel": "Parceiro",
+          "total_revenue": 13486.05
+        },
+        {
+          "region": "Sul",
+          "channel": "Online",
+          "total_revenue": 28132.81
+        },
+        {
+          "region": "Norte",
+          "channel": "Parceiro",
+          "total_revenue": 19290.23
+        },
+        {
+          "region": "Leste",
+          "channel": "Parceiro",
+          "total_revenue": 21700.86
+        },
+        {
+          "region": "Leste",
+          "channel": "Online",
+          "total_revenue": 40531.68
+        },
+        {
+          "region": "Sul",
+          "channel": "Parceiro",
+          "total_revenue": 14656.28
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\03_grouped_bar.png"
+    },
+    {
+      "id": "04_stacked_bar",
+      "prompt": "Faça um gráfico de barras empilhadas do total de revenue por region e channel",
+      "expected_type": "stacked_bar",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 12.68,
+      "visual_config": {
+        "chart_type": "stacked_bar",
+        "x_axis": "region",
+        "y_axis": "total_revenue",
+        "color_by": "channel",
+        "z_axis": null,
+        "orientation": "v",
+        "barmode": "stack",
+        "x_scale": "category",
+        "y_scale": "linear",
+        "title": "total_revenue por region (channel)"
+      },
+      "row_count": 12,
+      "visual_data": [
+        {
+          "region": "Leste",
+          "channel": "Online",
+          "total_revenue": 40531.68
+        },
+        {
+          "region": "Norte",
+          "channel": "Loja",
+          "total_revenue": 39117.69
+        },
+        {
+          "region": "Norte",
+          "channel": "Online",
+          "total_revenue": 34677.08
+        },
+        {
+          "region": "Leste",
+          "channel": "Loja",
+          "total_revenue": 32036.25
+        },
+        {
+          "region": "Sul",
+          "channel": "Online",
+          "total_revenue": 28132.81
+        },
+        {
+          "region": "Oeste",
+          "channel": "Online",
+          "total_revenue": 23729.65
+        },
+        {
+          "region": "Sul",
+          "channel": "Loja",
+          "total_revenue": 21708.75
+        },
+        {
+          "region": "Leste",
+          "channel": "Parceiro",
+          "total_revenue": 21700.86
+        },
+        {
+          "region": "Norte",
+          "channel": "Parceiro",
+          "total_revenue": 19290.23
+        },
+        {
+          "region": "Oeste",
+          "channel": "Loja",
+          "total_revenue": 17171.13
+        },
+        {
+          "region": "Sul",
+          "channel": "Parceiro",
+          "total_revenue": 14656.28
+        },
+        {
+          "region": "Oeste",
+          "channel": "Parceiro",
+          "total_revenue": 13486.05
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\04_stacked_bar.png"
+    },
+    {
+      "id": "05_line",
+      "prompt": "Gere um gráfico de linha mostrando a evolução mensal do total de revenue por mes_ano",
+      "expected_type": "line",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 11.83,
+      "visual_config": {
+        "chart_type": "line",
+        "x_axis": "mes_ano",
+        "y_axis": "total_revenue",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "date",
+        "y_scale": "linear",
+        "title": "total_revenue por mes_ano"
+      },
+      "row_count": 6,
+      "visual_data": [
+        {
+          "mes_ano": "2025-01",
+          "total_revenue": 44158.97
+        },
+        {
+          "mes_ano": "2025-02",
+          "total_revenue": 48895.74
+        },
+        {
+          "mes_ano": "2025-03",
+          "total_revenue": 53936.58
+        },
+        {
+          "mes_ano": "2025-04",
+          "total_revenue": 44986.85
+        },
+        {
+          "mes_ano": "2025-05",
+          "total_revenue": 49494.44
+        },
+        {
+          "mes_ano": "2025-06",
+          "total_revenue": 64765.88
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\05_line.png"
+    },
+    {
+      "id": "06_area",
+      "prompt": "Crie um gráfico de área mostrando a evolução mensal do total de profit por mes_ano",
+      "expected_type": "area",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 18.33,
+      "visual_config": {
+        "chart_type": "area",
+        "x_axis": "mes_ano",
+        "y_axis": "total_profit",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "date",
+        "y_scale": "linear",
+        "title": "total_profit por mes_ano"
+      },
+      "row_count": 6,
+      "visual_data": [
+        {
+          "mes_ano": "2025-01",
+          "total_profit": 16780.4
+        },
+        {
+          "mes_ano": "2025-02",
+          "total_profit": 18580.37
+        },
+        {
+          "mes_ano": "2025-03",
+          "total_profit": 20495.93
+        },
+        {
+          "mes_ano": "2025-04",
+          "total_profit": 17095.0
+        },
+        {
+          "mes_ano": "2025-05",
+          "total_profit": 18807.9
+        },
+        {
+          "mes_ano": "2025-06",
+          "total_profit": 24611.03
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\06_area.png"
+    },
+    {
+      "id": "07_pie",
+      "prompt": "Mostre um gráfico de pizza da participação do total de revenue por channel",
+      "expected_type": "pie",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 9.43,
+      "visual_config": {
+        "chart_type": "pie",
+        "x_axis": "channel",
+        "y_axis": "total_revenue",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "category",
+        "y_scale": "linear",
+        "title": "total_revenue por channel"
+      },
+      "row_count": 3,
+      "visual_data": [
+        {
+          "channel": "Online",
+          "total_revenue": 127071.22
+        },
+        {
+          "channel": "Loja",
+          "total_revenue": 110033.82
+        },
+        {
+          "channel": "Parceiro",
+          "total_revenue": 69133.42
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\07_pie.png"
+    },
+    {
+      "id": "08_scatter",
+      "prompt": "Plote um gráfico de dispersão (scatter) entre unit_price e units_sold",
+      "expected_type": "scatter",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 11.89,
+      "visual_config": {
+        "chart_type": "scatter",
+        "x_axis": "unit_price",
+        "y_axis": "units_sold",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "title": "units_sold vs unit_price"
+      },
+      "row_count": 120,
+      "visual_data": [
+        {
+          "unit_price": 55.84,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 71.45,
+          "units_sold": 24
+        },
+        {
+          "unit_price": 83.34,
+          "units_sold": 44
+        },
+        {
+          "unit_price": 97.61,
+          "units_sold": 33
+        },
+        {
+          "unit_price": 117.35,
+          "units_sold": 19
+        },
+        {
+          "unit_price": 130.54,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 142.18,
+          "units_sold": 13
+        },
+        {
+          "unit_price": 158.4,
+          "units_sold": 24
+        },
+        {
+          "unit_price": 172.16,
+          "units_sold": 15
+        },
+        {
+          "unit_price": 191.3,
+          "units_sold": 14
+        },
+        {
+          "unit_price": 205.27,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 39.7,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 56.86,
+          "units_sold": 50
+        },
+        {
+          "unit_price": 71.55,
+          "units_sold": 37
+        },
+        {
+          "unit_price": 86.19,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 98.67,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 117.74,
+          "units_sold": 14
+        },
+        {
+          "unit_price": 127.61,
+          "units_sold": 23
+        },
+        {
+          "unit_price": 142.58,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 159.06,
+          "units_sold": 11
+        },
+        {
+          "unit_price": 176.84,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 189.76,
+          "units_sold": 22
+        },
+        {
+          "unit_price": 207.84,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 37.47,
+          "units_sold": 28
+        },
+        {
+          "unit_price": 56.98,
+          "units_sold": 48
+        },
+        {
+          "unit_price": 72.31,
+          "units_sold": 19
+        },
+        {
+          "unit_price": 85.46,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 97.42,
+          "units_sold": 26
+        },
+        {
+          "unit_price": 113.37,
+          "units_sold": 16
+        },
+        {
+          "unit_price": 132.91,
+          "units_sold": 30
+        },
+        {
+          "unit_price": 143.4,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 159.28,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 175.81,
+          "units_sold": 23
+        },
+        {
+          "unit_price": 187.98,
+          "units_sold": 16
+        },
+        {
+          "unit_price": 203.26,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 41.21,
+          "units_sold": 21
+        },
+        {
+          "unit_price": 55.89,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 70.81,
+          "units_sold": 24
+        },
+        {
+          "unit_price": 86.37,
+          "units_sold": 14
+        },
+        {
+          "unit_price": 99.77,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 117.94,
+          "units_sold": 40
+        },
+        {
+          "unit_price": 131.13,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 146.11,
+          "units_sold": 22
+        },
+        {
+          "unit_price": 161.61,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 173.37,
+          "units_sold": 19
+        },
+        {
+          "unit_price": 191.83,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 203.61,
+          "units_sold": 12
+        },
+        {
+          "unit_price": 42.48,
+          "units_sold": 23
+        },
+        {
+          "unit_price": 57.26,
+          "units_sold": 35
+        },
+        {
+          "unit_price": 68.28,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 84.37,
+          "units_sold": 49
+        },
+        {
+          "unit_price": 99.75,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 112.84,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 130.37,
+          "units_sold": 38
+        },
+        {
+          "unit_price": 146.48,
+          "units_sold": 28
+        },
+        {
+          "unit_price": 162.39,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 174.17,
+          "units_sold": 12
+        },
+        {
+          "unit_price": 190.06,
+          "units_sold": 7
+        },
+        {
+          "unit_price": 206.53,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 37.66,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 52.96,
+          "units_sold": 39
+        },
+        {
+          "unit_price": 69.53,
+          "units_sold": 23
+        },
+        {
+          "unit_price": 84.31,
+          "units_sold": 43
+        },
+        {
+          "unit_price": 102.98,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 113.51,
+          "units_sold": 23
+        },
+        {
+          "unit_price": 132.16,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 146.08,
+          "units_sold": 12
+        },
+        {
+          "unit_price": 161.09,
+          "units_sold": 24
+        },
+        {
+          "unit_price": 176.51,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 190.85,
+          "units_sold": 9
+        },
+        {
+          "unit_price": 203.76,
+          "units_sold": 18
+        },
+        {
+          "unit_price": 39.72,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 57.26,
+          "units_sold": 52
+        },
+        {
+          "unit_price": 72.83,
+          "units_sold": 42
+        },
+        {
+          "unit_price": 83.07,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 102.22,
+          "units_sold": 19
+        },
+        {
+          "unit_price": 117.05,
+          "units_sold": 16
+        },
+        {
+          "unit_price": 130.65,
+          "units_sold": 21
+        },
+        {
+          "unit_price": 144.24,
+          "units_sold": 15
+        },
+        {
+          "unit_price": 160.24,
+          "units_sold": 15
+        },
+        {
+          "unit_price": 177.53,
+          "units_sold": 13
+        },
+        {
+          "unit_price": 190.59,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 202.12,
+          "units_sold": 17
+        },
+        {
+          "unit_price": 42.27,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 56.84,
+          "units_sold": 45
+        },
+        {
+          "unit_price": 67.35,
+          "units_sold": 21
+        },
+        {
+          "unit_price": 87.68,
+          "units_sold": 29
+        },
+        {
+          "unit_price": 101.39,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 112.42,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 130.2,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 142.77,
+          "units_sold": 21
+        },
+        {
+          "unit_price": 162.68,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 173.59,
+          "units_sold": 27
+        },
+        {
+          "unit_price": 190.64,
+          "units_sold": 15
+        },
+        {
+          "unit_price": 207.57,
+          "units_sold": 29
+        },
+        {
+          "unit_price": 41.38,
+          "units_sold": 17
+        },
+        {
+          "unit_price": 56.28,
+          "units_sold": 31
+        },
+        {
+          "unit_price": 72.97,
+          "units_sold": 25
+        },
+        {
+          "unit_price": 84.24,
+          "units_sold": 17
+        },
+        {
+          "unit_price": 99.71,
+          "units_sold": 24
+        },
+        {
+          "unit_price": 113.35,
+          "units_sold": 37
+        },
+        {
+          "unit_price": 127.13,
+          "units_sold": 28
+        },
+        {
+          "unit_price": 143.38,
+          "units_sold": 17
+        },
+        {
+          "unit_price": 157.04,
+          "units_sold": 32
+        },
+        {
+          "unit_price": 175.79,
+          "units_sold": 95
+        },
+        {
+          "unit_price": 187.4,
+          "units_sold": 17
+        },
+        {
+          "unit_price": 207.16,
+          "units_sold": 11
+        },
+        {
+          "unit_price": 40.08,
+          "units_sold": 21
+        },
+        {
+          "unit_price": 56.01,
+          "units_sold": 34
+        },
+        {
+          "unit_price": 70.24,
+          "units_sold": 29
+        },
+        {
+          "unit_price": 87.61,
+          "units_sold": 48
+        },
+        {
+          "unit_price": 100.46,
+          "units_sold": 33
+        },
+        {
+          "unit_price": 116.71,
+          "units_sold": 28
+        },
+        {
+          "unit_price": 129.44,
+          "units_sold": 36
+        },
+        {
+          "unit_price": 142.58,
+          "units_sold": 28
+        },
+        {
+          "unit_price": 159.13,
+          "units_sold": 20
+        },
+        {
+          "unit_price": 174.8,
+          "units_sold": 16
+        },
+        {
+          "unit_price": 187.33,
+          "units_sold": 12
+        },
+        {
+          "unit_price": 207.9,
+          "units_sold": 12
+        },
+        {
+          "unit_price": 37.36,
+          "units_sold": 27
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\08_scatter.png"
+    },
+    {
+      "id": "09_histogram",
+      "prompt": "Gere um histograma da distribuição de revenue",
+      "expected_type": "histogram",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 8.91,
+      "visual_config": {
+        "chart_type": "histogram",
+        "x_axis": "revenue",
+        "y_axis": null,
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "linear",
+        "y_scale": "linear",
+        "title": "Distribuição de revenue"
+      },
+      "row_count": 120,
+      "visual_data": [
+        {
+          "revenue": 1756.17
+        },
+        {
+          "revenue": 1543.32
+        },
+        {
+          "revenue": 3208.59
+        },
+        {
+          "revenue": 2737.96
+        },
+        {
+          "revenue": 1839.46
+        },
+        {
+          "revenue": 2232.23
+        },
+        {
+          "revenue": 1709.71
+        },
+        {
+          "revenue": 3421.44
+        },
+        {
+          "revenue": 2259.6
+        },
+        {
+          "revenue": 2276.47
+        },
+        {
+          "revenue": 3048.26
+        },
+        {
+          "revenue": 1206.88
+        },
+        {
+          "revenue": 2629.78
+        },
+        {
+          "revenue": 2382.61
+        },
+        {
+          "revenue": 2036.24
+        },
+        {
+          "revenue": 1509.65
+        },
+        {
+          "revenue": 1359.9
+        },
+        {
+          "revenue": 2788.28
+        },
+        {
+          "revenue": 2637.73
+        },
+        {
+          "revenue": 1574.69
+        },
+        {
+          "revenue": 2785.23
+        },
+        {
+          "revenue": 3548.51
+        },
+        {
+          "revenue": 3086.42
+        },
+        {
+          "revenue": 996.7
+        },
+        {
+          "revenue": 2529.91
+        },
+        {
+          "revenue": 1236.5
+        },
+        {
+          "revenue": 2542.43
+        },
+        {
+          "revenue": 2152.98
+        },
+        {
+          "revenue": 1496.48
+        },
+        {
+          "revenue": 3787.93
+        },
+        {
+          "revenue": 2387.61
+        },
+        {
+          "revenue": 4873.97
+        },
+        {
+          "revenue": 3538.18
+        },
+        {
+          "revenue": 2556.53
+        },
+        {
+          "revenue": 4192.24
+        },
+        {
+          "revenue": 822.14
+        },
+        {
+          "revenue": 1654.34
+        },
+        {
+          "revenue": 1529.5
+        },
+        {
+          "revenue": 1058.03
+        },
+        {
+          "revenue": 2120.11
+        },
+        {
+          "revenue": 3892.02
+        },
+        {
+          "revenue": 3114.34
+        },
+        {
+          "revenue": 2973.34
+        },
+        {
+          "revenue": 3927.12
+        },
+        {
+          "revenue": 2882.28
+        },
+        {
+          "revenue": 3261.11
+        },
+        {
+          "revenue": 2015.74
+        },
+        {
+          "revenue": 928.19
+        },
+        {
+          "revenue": 1853.79
+        },
+        {
+          "revenue": 1659.2
+        },
+        {
+          "revenue": 3617.36
+        },
+        {
+          "revenue": 2882.78
+        },
+        {
+          "revenue": 2513.51
+        },
+        {
+          "revenue": 4706.36
+        },
+        {
+          "revenue": 3793.83
+        },
+        {
+          "revenue": 2923.02
+        },
+        {
+          "revenue": 1828.78
+        },
+        {
+          "revenue": 1130.86
+        },
+        {
+          "revenue": 3066.97
+        },
+        {
+          "revenue": 965.98
+        },
+        {
+          "revenue": 1910.53
+        },
+        {
+          "revenue": 1439.27
+        },
+        {
+          "revenue": 3172.16
+        },
+        {
+          "revenue": 2801.06
+        },
+        {
+          "revenue": 2153.85
+        },
+        {
+          "revenue": 2259.94
+        },
+        {
+          "revenue": 1621.49
+        },
+        {
+          "revenue": 3479.54
+        },
+        {
+          "revenue": 3088.92
+        },
+        {
+          "revenue": 1460.0
+        },
+        {
+          "revenue": 3025.84
+        },
+        {
+          "revenue": 1282.96
+        },
+        {
+          "revenue": 2754.21
+        },
+        {
+          "revenue": 2752.97
+        },
+        {
+          "revenue": 1817.16
+        },
+        {
+          "revenue": 1650.85
+        },
+        {
+          "revenue": 1545.06
+        },
+        {
+          "revenue": 2606.47
+        },
+        {
+          "revenue": 2001.33
+        },
+        {
+          "revenue": 2163.24
+        },
+        {
+          "revenue": 2019.4
+        },
+        {
+          "revenue": 4050.04
+        },
+        {
+          "revenue": 2834.73
+        },
+        {
+          "revenue": 1285.01
+        },
+        {
+          "revenue": 2365.97
+        },
+        {
+          "revenue": 1272.91
+        },
+        {
+          "revenue": 2224.88
+        },
+        {
+          "revenue": 2326.9
+        },
+        {
+          "revenue": 1854.93
+        },
+        {
+          "revenue": 3092.25
+        },
+        {
+          "revenue": 2773.31
+        },
+        {
+          "revenue": 4685.18
+        },
+        {
+          "revenue": 4101.06
+        },
+        {
+          "revenue": 2430.66
+        },
+        {
+          "revenue": 4966.11
+        },
+        {
+          "revenue": 668.29
+        },
+        {
+          "revenue": 1613.83
+        },
+        {
+          "revenue": 1641.83
+        },
+        {
+          "revenue": 1253.07
+        },
+        {
+          "revenue": 2034.08
+        },
+        {
+          "revenue": 3460.01
+        },
+        {
+          "revenue": 3381.66
+        },
+        {
+          "revenue": 2254.65
+        },
+        {
+          "revenue": 4522.75
+        },
+        {
+          "revenue": 14612.54
+        },
+        {
+          "revenue": 2707.93
+        },
+        {
+          "revenue": 1879.98
+        },
+        {
+          "revenue": 799.6
+        },
+        {
+          "revenue": 1761.51
+        },
+        {
+          "revenue": 1833.26
+        },
+        {
+          "revenue": 3679.62
+        },
+        {
+          "revenue": 2817.9
+        },
+        {
+          "revenue": 2696.0
+        },
+        {
+          "revenue": 4426.85
+        },
+        {
+          "revenue": 3692.82
+        },
+        {
+          "revenue": 2864.34
+        },
+        {
+          "revenue": 2447.2
+        },
+        {
+          "revenue": 1910.77
+        },
+        {
+          "revenue": 2058.21
+        },
+        {
+          "revenue": 958.28
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\09_histogram.png"
+    },
+    {
+      "id": "10_box",
+      "prompt": "Mostre um boxplot de units_sold por region",
+      "expected_type": "box",
+      "passed": true,
+      "errors": [],
+      "elapsed_s": 8.87,
+      "visual_config": {
+        "chart_type": "box",
+        "x_axis": "region",
+        "y_axis": "units_sold",
+        "color_by": null,
+        "z_axis": null,
+        "orientation": null,
+        "barmode": null,
+        "x_scale": "category",
+        "y_scale": "linear",
+        "title": "Distribuição de units_sold por region"
+      },
+      "row_count": 120,
+      "visual_data": [
+        {
+          "region": "Norte",
+          "units_sold": 34
+        },
+        {
+          "region": "Norte",
+          "units_sold": 24
+        },
+        {
+          "region": "Norte",
+          "units_sold": 44
+        },
+        {
+          "region": "Norte",
+          "units_sold": 33
+        },
+        {
+          "region": "Norte",
+          "units_sold": 19
+        },
+        {
+          "region": "Sul",
+          "units_sold": 18
+        },
+        {
+          "region": "Sul",
+          "units_sold": 13
+        },
+        {
+          "region": "Sul",
+          "units_sold": 24
+        },
+        {
+          "region": "Sul",
+          "units_sold": 15
+        },
+        {
+          "region": "Sul",
+          "units_sold": 14
+        },
+        {
+          "region": "Leste",
+          "units_sold": 18
+        },
+        {
+          "region": "Leste",
+          "units_sold": 32
+        },
+        {
+          "region": "Leste",
+          "units_sold": 50
+        },
+        {
+          "region": "Leste",
+          "units_sold": 37
+        },
+        {
+          "region": "Leste",
+          "units_sold": 27
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 18
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 14
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 23
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 20
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 11
+        },
+        {
+          "region": "Norte",
+          "units_sold": 18
+        },
+        {
+          "region": "Norte",
+          "units_sold": 22
+        },
+        {
+          "region": "Norte",
+          "units_sold": 18
+        },
+        {
+          "region": "Norte",
+          "units_sold": 28
+        },
+        {
+          "region": "Norte",
+          "units_sold": 48
+        },
+        {
+          "region": "Sul",
+          "units_sold": 19
+        },
+        {
+          "region": "Sul",
+          "units_sold": 34
+        },
+        {
+          "region": "Sul",
+          "units_sold": 26
+        },
+        {
+          "region": "Sul",
+          "units_sold": 16
+        },
+        {
+          "region": "Sul",
+          "units_sold": 30
+        },
+        {
+          "region": "Leste",
+          "units_sold": 18
+        },
+        {
+          "region": "Leste",
+          "units_sold": 34
+        },
+        {
+          "region": "Leste",
+          "units_sold": 23
+        },
+        {
+          "region": "Leste",
+          "units_sold": 16
+        },
+        {
+          "region": "Leste",
+          "units_sold": 25
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 21
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 32
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 24
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 14
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 25
+        },
+        {
+          "region": "Norte",
+          "units_sold": 40
+        },
+        {
+          "region": "Norte",
+          "units_sold": 25
+        },
+        {
+          "region": "Norte",
+          "units_sold": 22
+        },
+        {
+          "region": "Norte",
+          "units_sold": 27
+        },
+        {
+          "region": "Norte",
+          "units_sold": 19
+        },
+        {
+          "region": "Sul",
+          "units_sold": 20
+        },
+        {
+          "region": "Sul",
+          "units_sold": 12
+        },
+        {
+          "region": "Sul",
+          "units_sold": 23
+        },
+        {
+          "region": "Sul",
+          "units_sold": 35
+        },
+        {
+          "region": "Sul",
+          "units_sold": 27
+        },
+        {
+          "region": "Leste",
+          "units_sold": 49
+        },
+        {
+          "region": "Leste",
+          "units_sold": 34
+        },
+        {
+          "region": "Leste",
+          "units_sold": 27
+        },
+        {
+          "region": "Leste",
+          "units_sold": 38
+        },
+        {
+          "region": "Leste",
+          "units_sold": 28
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 20
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 12
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 7
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 18
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 27
+        },
+        {
+          "region": "Norte",
+          "units_sold": 39
+        },
+        {
+          "region": "Norte",
+          "units_sold": 23
+        },
+        {
+          "region": "Norte",
+          "units_sold": 43
+        },
+        {
+          "region": "Norte",
+          "units_sold": 32
+        },
+        {
+          "region": "Norte",
+          "units_sold": 23
+        },
+        {
+          "region": "Sul",
+          "units_sold": 18
+        },
+        {
+          "region": "Sul",
+          "units_sold": 12
+        },
+        {
+          "region": "Sul",
+          "units_sold": 24
+        },
+        {
+          "region": "Sul",
+          "units_sold": 20
+        },
+        {
+          "region": "Sul",
+          "units_sold": 9
+        },
+        {
+          "region": "Leste",
+          "units_sold": 18
+        },
+        {
+          "region": "Leste",
+          "units_sold": 34
+        },
+        {
+          "region": "Leste",
+          "units_sold": 52
+        },
+        {
+          "region": "Leste",
+          "units_sold": 42
+        },
+        {
+          "region": "Leste",
+          "units_sold": 25
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 19
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 16
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 21
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 15
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 15
+        },
+        {
+          "region": "Norte",
+          "units_sold": 13
+        },
+        {
+          "region": "Norte",
+          "units_sold": 25
+        },
+        {
+          "region": "Norte",
+          "units_sold": 17
+        },
+        {
+          "region": "Norte",
+          "units_sold": 32
+        },
+        {
+          "region": "Norte",
+          "units_sold": 45
+        },
+        {
+          "region": "Sul",
+          "units_sold": 21
+        },
+        {
+          "region": "Sul",
+          "units_sold": 29
+        },
+        {
+          "region": "Sul",
+          "units_sold": 27
+        },
+        {
+          "region": "Sul",
+          "units_sold": 20
+        },
+        {
+          "region": "Sul",
+          "units_sold": 25
+        },
+        {
+          "region": "Leste",
+          "units_sold": 21
+        },
+        {
+          "region": "Leste",
+          "units_sold": 32
+        },
+        {
+          "region": "Leste",
+          "units_sold": 27
+        },
+        {
+          "region": "Leste",
+          "units_sold": 15
+        },
+        {
+          "region": "Leste",
+          "units_sold": 29
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 17
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 31
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 25
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 17
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 24
+        },
+        {
+          "region": "Norte",
+          "units_sold": 37
+        },
+        {
+          "region": "Norte",
+          "units_sold": 28
+        },
+        {
+          "region": "Norte",
+          "units_sold": 17
+        },
+        {
+          "region": "Norte",
+          "units_sold": 32
+        },
+        {
+          "region": "Norte",
+          "units_sold": 95
+        },
+        {
+          "region": "Sul",
+          "units_sold": 17
+        },
+        {
+          "region": "Sul",
+          "units_sold": 11
+        },
+        {
+          "region": "Sul",
+          "units_sold": 21
+        },
+        {
+          "region": "Sul",
+          "units_sold": 34
+        },
+        {
+          "region": "Sul",
+          "units_sold": 29
+        },
+        {
+          "region": "Leste",
+          "units_sold": 48
+        },
+        {
+          "region": "Leste",
+          "units_sold": 33
+        },
+        {
+          "region": "Leste",
+          "units_sold": 28
+        },
+        {
+          "region": "Leste",
+          "units_sold": 36
+        },
+        {
+          "region": "Leste",
+          "units_sold": 28
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 20
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 16
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 12
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 12
+        },
+        {
+          "region": "Oeste",
+          "units_sold": 27
+        }
+      ],
+      "png_path": "e:\\The_Council_v2\\backend\\benchmark_charts_10_prints\\10_box.png"
+    }
+  ]
+}

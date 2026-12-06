@@ -1,0 +1,1677 @@
+{
+  "timestamp": "2026-12-04T10:34:19.608814",
+  "models": [
+    {
+      "model": "LFM3-1.7B-Q4_K_M",
+      "status": "completed",
+      "total_cases": 25,
+      "passed_total": 7,
+      "accuracy_pct": 28.0,
+      "suite_a_passed": 5,
+      "suite_b_passed": 2,
+      "attempt1_valid_pct": 100.0,
+      "determinism_5": "1/5",
+      "mean_latency_s": 1.21,
+      "p95_latency_s": 2.35,
+      "avg_decode_tps": 148.54,
+      "vram_before_mib": 570,
+      "vram_loaded_mib": 1868,
+      "peak_vram_mib": 1903,
+      "log_path": "e:\\The_Council_v2\\backend\\llama_bench_LFM3-1.7B-Q4_K_M.log",
+      "cases": [
+        {
+          "id": "A01",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 1.831,
+          "decode_tps": 159.00537066012603,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "invoice_item_number": "S24127700024",
+              "date": "2015-02-19",
+              "store_number": "3678",
+              "store_name": "Smoke Shop, The",
+              "address": "1918 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.597011 41.570844)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1031200",
+              "category_name": "VODKA FLAVORED",
+              "vendor_number": "380",
+              "vendor_name": "Phillips Beverage Company",
+              "item_number": "41783",
+              "item_description": "Uv Blue Raspberry Vodka Mini",
+              "pack": 6,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 4.89,
+              "state_bottle_retail": 7.34,
+              "bottles_sold": 2,
+              "sale_dollars": 14.68,
+              "volume_sold_liters": 1.0,
+              "volume_sold_gallons": 0.26,
+              "ano": 2015,
+              "mes_ano": "2015-02",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S15066200002",
+              "date": "2013-10-10",
+              "store_number": "2633",
+              "store_name": "Hy-Vee #3 / BDI / Des Moines",
+              "address": "3221 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.596754 41.554101)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1082900",
+              "category_name": "MISC. IMPORTED CORDIALS & LIQUEURS",
+              "vendor_number": "305",
+              "vendor_name": "MHW Ltd",
+              "item_number": "904969",
+              "item_description": "Sabe Premiom Sake Double Barrel",
+              "pack": 6,
+              "bottle_volume_ml": 750,
+              "state_bottle_cost": 14.99,
+              "state_bottle_retail": 22.49,
+              "bottles_sold": 6,
+              "sale_dollars": 134.94,
+              "volume_sold_liters": 4.5,
+              "volume_sold_gallons": 1.19,
+              "ano": 2013,
+              "mes_ano": "2013-10",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S19323500030",
+              "date": "2014-06-03",
+              "store_number": "2607",
+              "store_name": "Hy-Vee Wine and Spirits / Shenandoah",
+              "address": "520 SO FREMONT",
+              "city": "SHENANDOAH",
+              "zip_code": "51601",
+              "store_location": "POINT (-95.385111 40.761736)",
+              "county_number": "73",
+              "county": "Page",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "434",
+              "vendor_name": "Luxco-St Louis",
+              "item_number": "45277",
+              "item_description": "Paramount White Rum",
+              "pack": 12,
+              "bottle_volume_ml": 1000,
+              "state_bottle_cost": 4.34,
+              "state_bottle_retail": 6.51,
+              "bottles_sold": 12,
+              "sale_dollars": 78.12,
+              "volume_sold_liters": 12.0,
+              "volume_sold_gallons": 3.17,
+              "ano": 2014,
+              "mes_ano": "2014-06",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S23334500013",
+              "date": "2015-01-06",
+              "store_number": "4810",
+              "store_name": "Kum & Go #518 / Ankeny",
+              "address": "3603 NE OTTERVIEW CIRCLE",
+              "city": "ANKENY",
+              "zip_code": "50021",
+              "store_location": "POINT (-93.572458 41.760989)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "35",
+              "vendor_name": "Bacardi U.S.A., Inc.",
+              "item_number": "43121",
+              "item_description": "Bacardi Superior Rum Mini",
+              "pack": 12,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 5.54,
+              "state_bottle_retail": 8.31,
+              "bottles_sold": 1,
+              "sale_dollars": 8.31,
+              "volume_sold_liters": 0.5,
+              "volume_sold_gallons": 0.13,
+              "ano": 2015,
+              "mes_ano": "2015-01",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S09742200010",
+              "date": "2012-12-27",
+              "store_number": "4025",
+              "store_name": "Karam Kaur Khasriya Llc",
+              "address": "702 13TH ST",
+              "city": "BELLE PLAINE",
+              "zip_code": "52208",
+              "store_location": "POINT (-92.277759 41.897052)",
+              "county_number": "6",
+              "county": "Benton",
+              "category": "1012100",
+              "category_name": "CANADIAN WHISKIES",
+              "vendor_number": "260",
+              "vendor_name": "Diageo Americas",
+              "item_number": "11298",
+              "item_description": "Crown Royal Canadian Whisky",
+              "pack": 6,
+              "bottle_volume_ml": 1750,
+              "state_bottle_cost": 31.0,
+              "state_bottle_retail": 46.49,
+              "bottles_sold": 2,
+              "sale_dollars": 92.98,
+              "volume_sold_liters": 3.5,
+              "volume_sold_gallons": 0.92,
+              "ano": 2012,
+              "mes_ano": "2012-12",
+              "dia_semana_idx": 4
+            }
+          ],
+          "oracle": [
+            {
+              "count": 10000
+            }
+          ]
+        },
+        {
+          "id": "A02",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 0.781,
+          "decode_tps": 156.82472698240713,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "date": "2015-02-19"
+            },
+            {
+              "date": "2013-10-10"
+            },
+            {
+              "date": "2014-06-03"
+            },
+            {
+              "date": "2015-01-06"
+            },
+            {
+              "date": "2012-12-27"
+            }
+          ],
+          "oracle": [
+            {
+              "min_date": "2012-01-03",
+              "max_date": "2017-10-18"
+            }
+          ]
+        },
+        {
+          "id": "A03",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 0.942,
+          "decode_tps": 157.05243980965244,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A04",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 0.804,
+          "decode_tps": 160.02926249371313,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "county": "Polk"
+            },
+            {
+              "county": "Polk"
+            },
+            {
+              "county": "Page"
+            },
+            {
+              "county": "Polk"
+            },
+            {
+              "county": "Benton"
+            }
+          ],
+          "oracle": [
+            {
+              "unique_counties": 113
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 0.799,
+          "decode_tps": 162.89430602953274,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "volume_sold_liters": 1.0
+            },
+            {
+              "volume_sold_liters": 4.5
+            },
+            {
+              "volume_sold_liters": 12.0
+            },
+            {
+              "volume_sold_liters": 0.5
+            },
+            {
+              "volume_sold_liters": 3.5
+            }
+          ],
+          "oracle": [
+            {
+              "total_liters": 90153.09
+            }
+          ]
+        },
+        {
+          "id": "A06",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 2577, expected 1",
+          "elapsed_s": 1.175,
+          "decode_tps": 159.68167946021074,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "bottles_sold": 2
+            },
+            {
+              "bottles_sold": 24
+            },
+            {
+              "bottles_sold": 12
+            },
+            {
+              "bottles_sold": 1
+            },
+            {
+              "bottles_sold": 12
+            }
+          ],
+          "oracle": [
+            {
+              "total": 25732
+            }
+          ]
+        },
+        {
+          "id": "A07",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 1.642,
+          "decode_tps": 168.65329540508114,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "invoice_item_number": "S24127700024",
+              "date": "2015-02-19",
+              "store_number": "3678",
+              "store_name": "Smoke Shop, The",
+              "address": "1918 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.597011 41.570844)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1031200",
+              "category_name": "VODKA FLAVORED",
+              "vendor_number": "380",
+              "vendor_name": "Phillips Beverage Company",
+              "item_number": "41783",
+              "item_description": "Uv Blue Raspberry Vodka Mini",
+              "pack": 6,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 4.89,
+              "state_bottle_retail": 7.34,
+              "bottles_sold": 2,
+              "sale_dollars": 14.68,
+              "volume_sold_liters": 1.0,
+              "volume_sold_gallons": 0.26,
+              "ano": 2015,
+              "mes_ano": "2015-02",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S15066200002",
+              "date": "2013-10-10",
+              "store_number": "2633",
+              "store_name": "Hy-Vee #3 / BDI / Des Moines",
+              "address": "3221 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.596754 41.554101)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1082900",
+              "category_name": "MISC. IMPORTED CORDIALS & LIQUEURS",
+              "vendor_number": "305",
+              "vendor_name": "MHW Ltd",
+              "item_number": "904969",
+              "item_description": "Sabe Premiom Sake Double Barrel",
+              "pack": 6,
+              "bottle_volume_ml": 750,
+              "state_bottle_cost": 14.99,
+              "state_bottle_retail": 22.49,
+              "bottles_sold": 6,
+              "sale_dollars": 134.94,
+              "volume_sold_liters": 4.5,
+              "volume_sold_gallons": 1.19,
+              "ano": 2013,
+              "mes_ano": "2013-10",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S19323500030",
+              "date": "2014-06-03",
+              "store_number": "2607",
+              "store_name": "Hy-Vee Wine and Spirits / Shenandoah",
+              "address": "520 SO FREMONT",
+              "city": "SHENANDOAH",
+              "zip_code": "51601",
+              "store_location": "POINT (-95.385111 40.761736)",
+              "county_number": "73",
+              "county": "Page",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "434",
+              "vendor_name": "Luxco-St Louis",
+              "item_number": "45277",
+              "item_description": "Paramount White Rum",
+              "pack": 12,
+              "bottle_volume_ml": 1000,
+              "state_bottle_cost": 4.34,
+              "state_bottle_retail": 6.51,
+              "bottles_sold": 12,
+              "sale_dollars": 78.12,
+              "volume_sold_liters": 12.0,
+              "volume_sold_gallons": 3.17,
+              "ano": 2014,
+              "mes_ano": "2014-06",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S23334500013",
+              "date": "2015-01-06",
+              "store_number": "4810",
+              "store_name": "Kum & Go #518 / Ankeny",
+              "address": "3603 NE OTTERVIEW CIRCLE",
+              "city": "ANKENY",
+              "zip_code": "50021",
+              "store_location": "POINT (-93.572458 41.760989)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "35",
+              "vendor_name": "Bacardi U.S.A., Inc.",
+              "item_number": "43121",
+              "item_description": "Bacardi Superior Rum Mini",
+              "pack": 12,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 5.54,
+              "state_bottle_retail": 8.31,
+              "bottles_sold": 1,
+              "sale_dollars": 8.31,
+              "volume_sold_liters": 0.5,
+              "volume_sold_gallons": 0.13,
+              "ano": 2015,
+              "mes_ano": "2015-01",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S09742200010",
+              "date": "2012-12-27",
+              "store_number": "4025",
+              "store_name": "Karam Kaur Khasriya Llc",
+              "address": "702 13TH ST",
+              "city": "BELLE PLAINE",
+              "zip_code": "52208",
+              "store_location": "POINT (-92.277759 41.897052)",
+              "county_number": "6",
+              "county": "Benton",
+              "category": "1012100",
+              "category_name": "CANADIAN WHISKIES",
+              "vendor_number": "260",
+              "vendor_name": "Diageo Americas",
+              "item_number": "11298",
+              "item_description": "Crown Royal Canadian Whisky",
+              "pack": 6,
+              "bottle_volume_ml": 1750,
+              "state_bottle_cost": 31.0,
+              "state_bottle_retail": 46.49,
+              "bottles_sold": 2,
+              "sale_dollars": 92.98,
+              "volume_sold_liters": 3.5,
+              "volume_sold_gallons": 0.92,
+              "ano": 2012,
+              "mes_ano": "2012-12",
+              "dia_semana_idx": 4
+            }
+          ],
+          "oracle": [
+            {
+              "count": 904
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 0.983,
+          "decode_tps": 142.9491911636064,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A09",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 0.919,
+          "decode_tps": 158.00175862826995,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A10",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 0.918,
+          "decode_tps": 158.70756031470773,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A11",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 3",
+          "elapsed_s": 0.829,
+          "decode_tps": 154.7658199686599,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "store_name": "Smoke Shop, The"
+            },
+            {
+              "store_name": "Hy-Vee #3 / BDI / Des Moines"
+            },
+            {
+              "store_name": "Hy-Vee Wine and Spirits / Shenandoah"
+            },
+            {
+              "store_name": "Kum & Go #518 / Ankeny"
+            },
+            {
+              "store_name": "Karam Kaur Khasriya Llc"
+            }
+          ],
+          "oracle": [
+            {
+              "store_name": "Hy-Vee #3 / BDI / Des Moines",
+              "profit": 23038.66
+            },
+            {
+              "store_name": "Sam's Club 8162 / Cedar Rapids",
+              "profit": 13579.260000000002
+            },
+            {
+              "store_name": "Costco Wholesale #788",
+              "profit": 11466.180000000004
+            }
+          ]
+        },
+        {
+          "id": "A12",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 0, expected 10",
+          "elapsed_s": 2.568,
+          "decode_tps": 144.81284210446088,
+          "attempt1_valid": true,
+          "actual": [],
+          "oracle": [
+            {
+              "category_name": "VODKA 80 PROOF",
+              "total": 4894
+            },
+            {
+              "category_name": "WHISKEY LIQUEUR",
+              "total": 2459
+            },
+            {
+              "category_name": "CANADIAN WHISKIES",
+              "total": 2447
+            },
+            {
+              "category_name": "TEQUILA",
+              "total": 1573
+            },
+            {
+              "category_name": "SPICED RUM",
+              "total": 1199
+            }
+          ]
+        },
+        {
+          "id": "A13",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row 0 col mismatch: got ['Phillips Beverage Company'], expected ['Diageo Americas', 253]",
+          "elapsed_s": 0.844,
+          "decode_tps": 161.31948210883502,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "vendor_name": "Phillips Beverage Company"
+            }
+          ],
+          "oracle": [
+            {
+              "vendor_name": "Diageo Americas",
+              "unique_items": 253
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 0.841,
+          "decode_tps": 157.91135909043058,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "state_bottle_cost": 4.89,
+              "bottles_sold": 2
+            },
+            {
+              "state_bottle_cost": 14.99,
+              "bottles_sold": 6
+            },
+            {
+              "state_bottle_cost": 4.34,
+              "bottles_sold": 12
+            },
+            {
+              "state_bottle_cost": 5.54,
+              "bottles_sold": 1
+            },
+            {
+              "state_bottle_cost": 31.0,
+              "bottles_sold": 2
+            }
+          ],
+          "oracle": [
+            {
+              "corr": -0.0068981959775297795
+            }
+          ]
+        },
+        {
+          "id": "A15",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 1.116,
+          "decode_tps": 129.25836784313597,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B01",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [-9.00467878576152], expected [9.00467878576152]",
+          "elapsed_s": 1.05,
+          "decode_tps": 160.9487658484803,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "avg_days": -9.00467878576152
+            }
+          ],
+          "oracle": [
+            {
+              "avg_days": 9.00467878576152
+            }
+          ]
+        },
+        {
+          "id": "B02",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 col mismatch: got ['Cancelled', 12459301.68, 1844529.43, 403734.6699999999], expected ['Cancelled', 10211037.58]",
+          "elapsed_s": 1.255,
+          "decode_tps": 132.2105472600346,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "status_pedido": "Delivered",
+              "total_value_gross": 202991638.30000004,
+              "total_discount": 30468954.440000005,
+              "total_fret": 6420680.879999996
+            },
+            {
+              "status_pedido": "Processing",
+              "total_value_gross": 12675497.900000002,
+              "total_discount": 1896030.53,
+              "total_fret": 400557.35999999987
+            },
+            {
+              "status_pedido": "Shipped",
+              "total_value_gross": 25031518.300000012,
+              "total_discount": 3748312.51,
+              "total_fret": 802645.6900000001
+            },
+            {
+              "status_pedido": "Cancelled",
+              "total_value_gross": 12459301.68,
+              "total_discount": 1844529.43,
+              "total_fret": 403734.6699999999
+            }
+          ],
+          "oracle": [
+            {
+              "status_pedido": "Processing",
+              "total_lucro": 10378910.01
+            },
+            {
+              "status_pedido": "Cancelled",
+              "total_lucro": 10211037.58
+            },
+            {
+              "status_pedido": "Delivered",
+              "total_lucro": 166102002.98
+            },
+            {
+              "status_pedido": "Shipped",
+              "total_lucro": 20480560.1
+            }
+          ]
+        },
+        {
+          "id": "B03",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 1.224,
+          "decode_tps": 159.28817746379687,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B04",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 3",
+          "elapsed_s": 0.904,
+          "decode_tps": 142.2070534698521,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "status_pedido": "Processing"
+            },
+            {
+              "status_pedido": "Delivered"
+            },
+            {
+              "status_pedido": "Processing"
+            },
+            {
+              "status_pedido": "Delivered"
+            },
+            {
+              "status_pedido": "Delivered"
+            }
+          ],
+          "oracle": [
+            {
+              "status_pedido": "Processing",
+              "pendentes": 4953
+            },
+            {
+              "status_pedido": "Cancelled",
+              "pendentes": 4996
+            },
+            {
+              "status_pedido": "Shipped",
+              "pendentes": 9902
+            }
+          ]
+        },
+        {
+          "id": "B05",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [None], expected [80.81158326661331]",
+          "elapsed_s": 2.346,
+          "decode_tps": 120.75898748764376,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "avg_value_frete": null
+            }
+          ],
+          "oracle": [
+            {
+              "avg_frete": 80.81158326661331
+            }
+          ]
+        },
+        {
+          "id": "B06",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 col mismatch: got [-6.003393679272356, 80149], expected [6.003393679272356]",
+          "elapsed_s": 1.503,
+          "decode_tps": 121.52272160611135,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "avg_days_diff": -6.003393679272356,
+              "row_count": 80149
+            }
+          ],
+          "oracle": [
+            {
+              "avg_transit_days": 6.003393679272356
+            }
+          ]
+        },
+        {
+          "id": "B07",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [None], expected [2559.1556430446212]",
+          "elapsed_s": 1.474,
+          "decode_tps": 124.9658461988143,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "avg_value_bruto": null
+            }
+          ],
+          "oracle": [
+            {
+              "avg_bruto": 2559.1556430446212
+            }
+          ]
+        },
+        {
+          "id": "B08",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [0.0], expected [3748312.509999999]",
+          "elapsed_s": 1.423,
+          "decode_tps": 128.82307024678352,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "total_discount": 0.0
+            }
+          ],
+          "oracle": [
+            {
+              "sum_desc": 3748312.509999999
+            }
+          ]
+        },
+        {
+          "id": "B09",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 1.039,
+          "decode_tps": 156.33282719831809,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B10",
+          "suite": "Vendas_100k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 0.977,
+          "decode_tps": 134.62810449482268,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "valor_bruto": 3632.24,
+              "valor_desconto": 1059.37,
+              "valor_frete": 17.91
+            },
+            {
+              "valor_bruto": 279.14,
+              "valor_desconto": 77.32,
+              "valor_frete": 20.69
+            },
+            {
+              "valor_bruto": 345.36,
+              "valor_desconto": 5.21,
+              "valor_frete": 11.31
+            },
+            {
+              "valor_bruto": 2567.4,
+              "valor_desconto": 98.78,
+              "valor_frete": 113.37
+            },
+            {
+              "valor_bruto": 2992.62,
+              "valor_desconto": 773.86,
+              "valor_frete": 19.14
+            }
+          ],
+          "oracle": [
+            {
+              "total_lucro": 207172510.67000002
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "model": "Mellum2.1-12B-A2.5B-Thinking-MXFP4",
+      "status": "completed",
+      "total_cases": 25,
+      "passed_total": 21,
+      "accuracy_pct": 84.0,
+      "suite_a_passed": 11,
+      "suite_b_passed": 10,
+      "attempt1_valid_pct": 96.0,
+      "determinism_5": "4/5",
+      "mean_latency_s": 35.72,
+      "p95_latency_s": 77.55,
+      "avg_decode_tps": 36.63,
+      "vram_before_mib": 557,
+      "vram_loaded_mib": 5049,
+      "peak_vram_mib": 5070,
+      "log_path": "e:\\The_Council_v2\\backend\\llama_bench_Mellum2.1-12B-A2.5B-Thinking-MXFP4.log",
+      "cases": [
+        {
+          "id": "A01",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 13.554,
+          "decode_tps": 42.293178024655205,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A02",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 18.167,
+          "decode_tps": 40.09237650630328,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A03",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 8.802,
+          "decode_tps": 38.48485856690332,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A04",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [9969], expected [113]",
+          "elapsed_s": 77.552,
+          "decode_tps": 37.874082350407,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "county_count": 9969
+            }
+          ],
+          "oracle": [
+            {
+              "unique_counties": 113
+            }
+          ]
+        },
+        {
+          "id": "A05",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 16.987,
+          "decode_tps": 38.22867172540955,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A06",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 20.696,
+          "decode_tps": 38.86849145099347,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A07",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got [1166], expected [904]",
+          "elapsed_s": 30.956,
+          "decode_tps": 37.39099853274278,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "count": 1166
+            }
+          ],
+          "oracle": [
+            {
+              "count": 904
+            }
+          ]
+        },
+        {
+          "id": "A08",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 15.02,
+          "decode_tps": 36.49315592532802,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A09",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 14.459,
+          "decode_tps": 38.471626664326735,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A10",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 11.515,
+          "decode_tps": 36.22629645440478,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A11",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 52.328,
+          "decode_tps": 37.05954137807536,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A12",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 39.313,
+          "decode_tps": 37.04816417006664,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A13",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row 0 value mismatch: got ['Diageo Americas', 1653], expected ['Diageo Americas', 253]",
+          "elapsed_s": 53.81,
+          "decode_tps": 36.7015360177483,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "vendor_name": "Diageo Americas",
+              "unique_items": 1653
+            }
+          ],
+          "oracle": [
+            {
+              "vendor_name": "Diageo Americas",
+              "unique_items": 253
+            }
+          ]
+        },
+        {
+          "id": "A14",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "Could not parse QueryPlan IR: Empty JSON output from model.",
+          "elapsed_s": 172.829,
+          "decode_tps": 35.81053078448023,
+          "attempt1_valid": false,
+          "actual": [],
+          "oracle": [
+            {
+              "corr": -0.0068981959775297795
+            }
+          ]
+        },
+        {
+          "id": "A15",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 14.896,
+          "decode_tps": 36.9271259953539,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B01",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 26.067,
+          "decode_tps": 35.69627335746321,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B02",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 39.607,
+          "decode_tps": 34.802061211455616,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B03",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 20.041,
+          "decode_tps": 34.640484563165025,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B04",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 29.458,
+          "decode_tps": 35.893165459462196,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B05",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 48.878,
+          "decode_tps": 35.23061465082486,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B06",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 49.515,
+          "decode_tps": 35.328434799370946,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B07",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 31.41,
+          "decode_tps": 35.605026580458954,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B08",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 38.041,
+          "decode_tps": 35.33145224672329,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B09",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 29.849,
+          "decode_tps": 33.28090180115687,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B10",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 19.216,
+          "decode_tps": 31.869153115455283,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        }
+      ]
+    },
+    {
+      "model": "MiniCPM5-15B-A2.5B-IQ4_XS",
+      "status": "completed",
+      "total_cases": 25,
+      "passed_total": 24,
+      "accuracy_pct": 96.0,
+      "suite_a_passed": 14,
+      "suite_b_passed": 10,
+      "attempt1_valid_pct": 100.0,
+      "determinism_5": "5/5",
+      "mean_latency_s": 19.56,
+      "p95_latency_s": 45.58,
+      "avg_decode_tps": 31.2,
+      "vram_before_mib": 379,
+      "vram_loaded_mib": 4946,
+      "peak_vram_mib": 4992,
+      "log_path": "e:\\The_Council_v2\\backend\\llama_bench_MiniCPM5-15B-A2.5B-IQ4_XS.log",
+      "cases": [
+        {
+          "id": "A01",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 11.758,
+          "decode_tps": 34.35147006875939,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A02",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 14.635,
+          "decode_tps": 32.91078508606278,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A03",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 4.857,
+          "decode_tps": 34.45877638341067,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A04",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 35.395,
+          "decode_tps": 32.328653669472196,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A05",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 5.425,
+          "decode_tps": 30.896672577519755,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A06",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 13.106,
+          "decode_tps": 33.04592289851622,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A07",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 19.834,
+          "decode_tps": 30.74620088333626,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A08",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 5.426,
+          "decode_tps": 29.38466192523654,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A09",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 14.279,
+          "decode_tps": 32.23341725604165,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A10",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 19.348,
+          "decode_tps": 30.906570887472242,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A11",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 21.081,
+          "decode_tps": 31.640903151631097,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A12",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 31.749,
+          "decode_tps": 31.03667745603844,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A13",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 13.967,
+          "decode_tps": 31.32853601600216,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "A14",
+          "suite": "Liquor_10k",
+          "ok": false,
+          "reason": "row_count mismatch: got 5000, expected 1",
+          "elapsed_s": 45.578,
+          "decode_tps": 30.090961250738278,
+          "attempt1_valid": true,
+          "actual": [
+            {
+              "invoice_item_number": "S24127700024",
+              "date": "2015-02-19",
+              "store_number": "3678",
+              "store_name": "Smoke Shop, The",
+              "address": "1918 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.597011 41.570844)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1031200",
+              "category_name": "VODKA FLAVORED",
+              "vendor_number": "380",
+              "vendor_name": "Phillips Beverage Company",
+              "item_number": "41783",
+              "item_description": "Uv Blue Raspberry Vodka Mini",
+              "pack": 6,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 4.89,
+              "state_bottle_retail": 7.34,
+              "bottles_sold": 2,
+              "sale_dollars": 14.68,
+              "volume_sold_liters": 1.0,
+              "volume_sold_gallons": 0.26,
+              "ano": 2015,
+              "mes_ano": "2015-02",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S15066200002",
+              "date": "2013-10-10",
+              "store_number": "2633",
+              "store_name": "Hy-Vee #3 / BDI / Des Moines",
+              "address": "3221 SE 14TH ST",
+              "city": "DES MOINES",
+              "zip_code": "50320",
+              "store_location": "POINT (-93.596754 41.554101)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1082900",
+              "category_name": "MISC. IMPORTED CORDIALS & LIQUEURS",
+              "vendor_number": "305",
+              "vendor_name": "MHW Ltd",
+              "item_number": "904969",
+              "item_description": "Sabe Premiom Sake Double Barrel",
+              "pack": 6,
+              "bottle_volume_ml": 750,
+              "state_bottle_cost": 14.99,
+              "state_bottle_retail": 22.49,
+              "bottles_sold": 6,
+              "sale_dollars": 134.94,
+              "volume_sold_liters": 4.5,
+              "volume_sold_gallons": 1.19,
+              "ano": 2013,
+              "mes_ano": "2013-10",
+              "dia_semana_idx": 4
+            },
+            {
+              "invoice_item_number": "S19323500030",
+              "date": "2014-06-03",
+              "store_number": "2607",
+              "store_name": "Hy-Vee Wine and Spirits / Shenandoah",
+              "address": "520 SO FREMONT",
+              "city": "SHENANDOAH",
+              "zip_code": "51601",
+              "store_location": "POINT (-95.385111 40.761736)",
+              "county_number": "73",
+              "county": "Page",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "434",
+              "vendor_name": "Luxco-St Louis",
+              "item_number": "45277",
+              "item_description": "Paramount White Rum",
+              "pack": 12,
+              "bottle_volume_ml": 1000,
+              "state_bottle_cost": 4.34,
+              "state_bottle_retail": 6.51,
+              "bottles_sold": 12,
+              "sale_dollars": 78.12,
+              "volume_sold_liters": 12.0,
+              "volume_sold_gallons": 3.17,
+              "ano": 2014,
+              "mes_ano": "2014-06",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S23334500013",
+              "date": "2015-01-06",
+              "store_number": "4810",
+              "store_name": "Kum & Go #518 / Ankeny",
+              "address": "3603 NE OTTERVIEW CIRCLE",
+              "city": "ANKENY",
+              "zip_code": "50021",
+              "store_location": "POINT (-93.572458 41.760989)",
+              "county_number": "77",
+              "county": "Polk",
+              "category": "1062200",
+              "category_name": "PUERTO RICO & VIRGIN ISLANDS RUM",
+              "vendor_number": "35",
+              "vendor_name": "Bacardi U.S.A., Inc.",
+              "item_number": "43121",
+              "item_description": "Bacardi Superior Rum Mini",
+              "pack": 12,
+              "bottle_volume_ml": 500,
+              "state_bottle_cost": 5.54,
+              "state_bottle_retail": 8.31,
+              "bottles_sold": 1,
+              "sale_dollars": 8.31,
+              "volume_sold_liters": 0.5,
+              "volume_sold_gallons": 0.13,
+              "ano": 2015,
+              "mes_ano": "2015-01",
+              "dia_semana_idx": 2
+            },
+            {
+              "invoice_item_number": "S09742200010",
+              "date": "2012-12-27",
+              "store_number": "4025",
+              "store_name": "Karam Kaur Khasriya Llc",
+              "address": "702 13TH ST",
+              "city": "BELLE PLAINE",
+              "zip_code": "52208",
+              "store_location": "POINT (-92.277759 41.897052)",
+              "county_number": "6",
+              "county": "Benton",
+              "category": "1012100",
+              "category_name": "CANADIAN WHISKIES",
+              "vendor_number": "260",
+              "vendor_name": "Diageo Americas",
+              "item_number": "11298",
+              "item_description": "Crown Royal Canadian Whisky",
+              "pack": 6,
+              "bottle_volume_ml": 1750,
+              "state_bottle_cost": 31.0,
+              "state_bottle_retail": 46.49,
+              "bottles_sold": 2,
+              "sale_dollars": 92.98,
+              "volume_sold_liters": 3.5,
+              "volume_sold_gallons": 0.92,
+              "ano": 2012,
+              "mes_ano": "2012-12",
+              "dia_semana_idx": 4
+            }
+          ],
+          "oracle": [
+            {
+              "corr": -0.0068981959775297795
+            }
+          ]
+        },
+        {
+          "id": "A15",
+          "suite": "Liquor_10k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 22.09,
+          "decode_tps": 30.082822562830273,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B01",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 16.71,
+          "decode_tps": 30.66168098000065,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B02",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 22.508,
+          "decode_tps": 30.263560909604177,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B03",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 6.981,
+          "decode_tps": 28.186810516596196,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B04",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 15.748,
+          "decode_tps": 30.83876961622291,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B05",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 18.703,
+          "decode_tps": 30.49240526110579,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B06",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 66.289,
+          "decode_tps": 30.221486192713915,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B07",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 16.917,
+          "decode_tps": 30.95561220577921,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B08",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 5.481,
+          "decode_tps": 31.81823388438272,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B09",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 21.184,
+          "decode_tps": 30.56881036756439,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        },
+        {
+          "id": "B10",
+          "suite": "Vendas_100k",
+          "ok": true,
+          "reason": "exact match",
+          "elapsed_s": 19.971,
+          "decode_tps": 30.621283788131183,
+          "attempt1_valid": true,
+          "actual": null,
+          "oracle": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import sys
-from loguru import logger
+from loguru import logger as _base_logger
 import os
 
 def setup_logging():
@@ -8,7 +8,7 @@ def setup_logging():
     and human-readable colored logging in development.
     """
     # Remove default handler
-    logger.remove()
+    _base_logger.remove()
 
     # Determine log level
     log_level = os.getenv("LOG_LEVEL", "INFO").upper()
@@ -19,7 +19,7 @@ def setup_logging():
 
     if is_production:
         # Structured JSON logging
-        logger.add(
+        _base_logger.add(
             sys.stdout,
             format="{message}",
             level=log_level,
@@ -34,7 +34,7 @@ def setup_logging():
             "<cyan>{extra[session_id]}</cyan> - "
             "<level>{message}</level>"
         )
-        logger.add(
+        _base_logger.add(
             sys.stdout,
             format=log_format,
             level=log_level,
@@ -44,7 +44,7 @@ def setup_logging():
         )
 
     # Bind a default session_id to avoid KeyError in dev format
-    return logger.bind(session_id="SYSTEM")
+    return _base_logger.bind(session_id="SYSTEM")
 
 # Global logger instance
 logger = setup_logging()

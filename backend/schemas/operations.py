@@ -29,8 +29,19 @@ class DualSqlOperation(BaseModel):
         description="A query SQL em dialeto PostgreSQL focada puramente na agregação global (MIN, MAX, AVG, CORR, SUM). Ela retorna os Contornos, Padrões e Correlações resumidos (1 linha estatística) para que o Analista possa discursar sobre causalidade."
     )
 
+from schemas.query_plan import ChartType
+
+AxisScale = Literal["linear", "log", "date", "category"]
+
+
 class ChartSchema(BaseModel):
-    chart_type: Literal["bar", "line", "pie", "scatter"] = Field(description="Tipo de gráfico")
-    x_axis: str = Field(description="Nome da coluna para o eixo X")
-    y_axis: str = Field(description="Nome da coluna para o eixo Y")
+    chart_type: ChartType = Field(description="Tipo de gráfico suportado")
+    x_axis: str = Field(description="Nome da coluna para o eixo X (ou labels em pie/donut)")
+    y_axis: Optional[str] = Field(default=None, description="Nome da coluna para o eixo Y (ou values em pie/donut; opcional em histogram)")
+    color_by: Optional[str] = Field(default=None, description="Coluna categórica de série/cor para grouped_bar, stacked_bar, multi-line ou scatter")
+    z_axis: Optional[str] = Field(default=None, description="Coluna numérica de intensidade para heatmap")
+    orientation: Optional[Literal["v", "h"]] = Field(default=None, description="Orientação de barras: 'v' vertical ou 'h' horizontal")
+    barmode: Optional[Literal["group", "stack"]] = Field(default=None, description="Modo de barras multi-série: 'group' ou 'stack'")
+    x_scale: Optional[AxisScale] = Field(default=None, description="Tipo/escala do eixo X")
+    y_scale: Optional[AxisScale] = Field(default=None, description="Tipo/escala do eixo Y")
     title: Optional[str] = Field(default=None, description="Título do gráfico")

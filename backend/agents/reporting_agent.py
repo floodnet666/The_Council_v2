@@ -1,94 +1,84 @@
 from typing import Any, List, Optional
-from engines.llm_engine import llm_engine
-from engines.data_engine import DataEngine
-from engines.artifact_store import artifact_store
 import polars as pl
+
+from engines.artifact_store import artifact_store
+from engines.data_engine import DataEngine
+from engines.llm_engine import llm_engine
+from utils.json_utils import safe_json_dumps
+from utils.language_utils import detect_language, get_localized_text
 from utils.logging_config import logger
+
 
 class ReportingAgent:
     """
-    Reporting Agent - Generates executive summaries and automated insights.
-    Uses current ArtifactStore and DataEngine state.
+    Reporting Agent - Generates executive summaries from verified ArtifactStore
+    results (with actual sample rows and dossiers) and session history.
     """
-    def __init__(self, data_engine: DataEngine):
-        self.llm = llm_engine.get_llm()
+
+    def __init__(self, data_engine: DataEngine, llm_client=None):
+        self.llm = llm_client or llm_engine.get_llm()
         self.data_engine = data_engine
 
-    def _profile_dataset(self) -> str:
+    def _profile_dataset(self, active_file: Optional[str] = None) -> str:
+        if active_file and (self.data_engine.df is None or self.data_engine.metadata.get("original_source") != active_file):
+            self.data_engine.load_data(active_file)
         if self.data_engine.df is None:
             return "No dataset loaded."
 
         lines = []
         try:
             schema = self.data_engine.df.collect_schema()
-            cols = schema.names()
-            lines.append(f"Columns: {', '.join(cols)}")
-            
-            # Use cached summary bits if available
+            lines.append(f"Columns: {', '.join(schema.names())}")
             summary = self.data_engine.get_summary()
             lines.append(f"Row count: {summary.get('row_count')}")
-            
-            date_cols = [c for c, t in schema.items() if t == pl.Date or t == pl.Datetime]
+            date_cols = [c for c, t in schema.items() if t in (pl.Date, pl.Datetime)]
             if date_cols:
-                lines.append(f"Temporal data detected in: {', '.join(date_cols)}")
+                lines.append(f"Temporal columns: {', '.join(date_cols)}")
         except Exception as e:
             lines.append(f"Profile error: {e}")
         return "\n".join(lines)
 
-    async def generate_executive_report(self, messages: Optional[List[Any]] = None) -> str:
-        """Generates a high-level summary of the session findings."""
-        profile_txt = self._profile_dataset()
+    async def generate_executive_report(
+        self,
+        messages: Optional[List[Any]] = None,
+        active_file: Optional[str] = None,
+        language: Optional[str] = None,
+    ) -> str:
+        """Generate a grounded executive report from ArtifactStore findings and dataset profile."""
+        eff_lang = language or (detect_language(str(messages[-1].content)) if messages else "en")
+        profile_txt = self._profile_dataset(active_file)
         artifacts = artifact_store.snapshot()
         results = artifacts.get("results", [])
-        
+
         if not results:
-            return "No analysis has been performed yet to generate an executive report." if not messages else "Nenhuma análise foi realizada ainda."
+            return get_localized_text(eff_lang, "no_report_yet")
 
-        # Detect language from messages or default to PT-BR (if context suggests it)
-        lang_instruction = "Matches the language of the user's last request or the overall session history."
-        if messages:
-            last_message = messages[-1].content
-            lang_instruction = f"Matches the language of the query: '{last_message}'"
-        
-        # Prepare context for LLM
-        findings_summary = []
-        for res in results[-5:]: # Use last 5 analysis
-            findings_summary.append(f"- {res.get('title')}: {res.get('rows')} registros encontrados.")
+        findings_blocks = []
+        for res in results[-5:]:
+            sample_slice = (res.get("sample") or [])[:10]
+            dossier = (res.get("meta") or {}).get("dossier", {})
+            findings_blocks.append(
+                f"- Query: {res.get('title')} ({res.get('rows')} rows)\n"
+                f"  Sample: {safe_json_dumps(sample_slice)}\n"
+                f"  Stats: {safe_json_dumps(dossier)}"
+            )
 
-        prompt = f"""
-        Você é um Consultor de Dados Sênior. Sua tarefa é criar um Relatório Executivo conciso.
-        
-        CONTEXTO DO DATASET:
-        {profile_txt}
-        
-        RESUMO DAS ANÁLISES REALIZADAS:
-        {chr(10).join(findings_summary)}
-        
-        REQUISITOS:
-        1. LANGUAGE: {lang_instruction}
-        2. BE DIRECT AND PROFESSIONAL ("Executive Tone").
-        3. Highlight 3 main conclusions (insights).
-        4. Identify potential risks or opportunities based on the data.
-        
-        Format:
-        ## Executive Report / Relatório Executivo
-        [Summary paragraph]
-        
-        ### Key Insights / Principais Insights
-        - [Insight 1]
-        - [Insight 2]
-        - [Insight 3]
-        
-        ### Next Steps / Próximos Passos
-        - [Suggested action]
-        """
-        
+        sys_prompt = get_localized_text(eff_lang, "reporting_instruction")
+        prompt = (
+            f"DATASET PROFILE:\n{profile_txt}\n\n"
+            f"VERIFIED FINDINGS:\n{chr(10).join(findings_blocks)}\n\n"
+            "Cite exact numbers from the findings and highlight 3 key conclusions and actionable next steps."
+        )
+
         try:
-             response = (await self.llm.ainvoke(prompt)).content
-             return response
+            resp = await self.llm.ainvoke(
+                prompt,
+                system_prompt=sys_prompt,
+                temperature=0.1,
+                max_tokens=768,
+                enable_thinking=False,
+            )
+            return resp.content
         except Exception as e:
-             logger.error(f"[ReportingAgent Error] {e}")
-             return f"Erro ao gerar relatório: {e}"
-
-# Singleton instance
-# Note: In the graph it will be initialized with the shared data_engine
+            logger.error(f"[ReportingAgent Error] {e}")
+            return f"Erro ao gerar relatório: {e}"

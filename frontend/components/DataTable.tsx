@@ -31,7 +31,7 @@ export default function DataTable({ data }: { data: Record<string, unknown>[] })
                 </tbody>
             </table>
             {data.length > 10 && (
-                <div className="p-2 text-[10px] text-center text-gray-500 italic">
+                <div className="p-2 text-[10px] text-center text-zinc-400 italic">
                     Showing top 10 rows
                 </div>
             )}

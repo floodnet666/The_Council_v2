@@ -1,17 +1,21 @@
+import copy
 import json
 import os
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
+from utils.json_utils import safe_json_dumps, sanitize_for_json
 from utils.logging_config import logger
 
+
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat() + "Z"
+    return datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+
 
 class ArtifactStore:
     """
     Lightweight persistence layer for computed artifacts (derived columns,
-    SQL/ML results, chart payloads) for v2.
+    Polars/IR results, chart payloads) with atomic writes on Windows.
     """
 
     def __init__(self, work_dir: str = "data/artifacts"):
@@ -36,25 +40,26 @@ class ArtifactStore:
             backup_path = self.path + ".corrupt"
             try:
                 if os.path.exists(self.path):
-                     os.rename(self.path, backup_path)
-                     logger.info(f"[ArtifactStore] Backed up corrupt file to {backup_path}")
+                    os.replace(self.path, backup_path)
+                    logger.info(f"[ArtifactStore] Backed up corrupt file to {backup_path}")
             except Exception as backup_err:
-                 logger.error(f"[ArtifactStore] Failed to back up corrupt file: {backup_err}")
+                logger.error(f"[ArtifactStore] Failed to back up corrupt file: {backup_err}")
         except Exception as e:
             logger.error(f"[ArtifactStore] load error: {e}")
 
     def _persist(self):
         try:
             os.makedirs(self.work_dir, exist_ok=True)
-            with open(self.path, "w", encoding="utf-8") as f:
-                json.dump(self.state, f, ensure_ascii=False, indent=2)
+            serialized = safe_json_dumps(self.state, indent=2)
+            tmp_path = f"{self.path}.{uuid.uuid4().hex[:6]}.tmp"
+            with open(tmp_path, "w", encoding="utf-8") as f:
+                f.write(serialized)
+            os.replace(tmp_path, self.path)
         except Exception as e:
             logger.error(f"[ArtifactStore] persist error: {e}")
 
     def record_schema(self, source_path: str, column_types: Dict[str, str], derived_columns: List[str]):
-        """
-        Persist dataset schema (including derived columns).
-        """
+        """Persist dataset schema (including derived columns)."""
         self.state["dataset"] = {
             "source": source_path,
             "file_name": os.path.basename(source_path) if source_path else "",
@@ -72,9 +77,7 @@ class ArtifactStore:
         meta: Optional[Dict[str, Any]] = None,
         limit: int = 150,
     ):
-        """
-        Store a result set (SQL or simulation/analysis).
-        """
+        """Store a result set safely."""
         if not data:
             return
 
@@ -82,9 +85,10 @@ class ArtifactStore:
             sample = [data]
             data_len = 1
         else:
-            sample = data[:limit]
+            sample = list(data[:limit])
             data_len = len(data)
 
+        sample = sanitize_for_json(sample)
         columns = list(sample[0].keys()) if sample and isinstance(sample[0], dict) else []
         result_entry = {
             "id": uuid.uuid4().hex[:8],
@@ -92,21 +96,18 @@ class ArtifactStore:
             "rows": data_len,
             "columns": columns,
             "sample": sample,
-            "chart": chart,
-            "meta": meta or {},
+            "chart": sanitize_for_json(chart) if chart else None,
+            "meta": sanitize_for_json(meta or {}),
             "created_at": _now_iso(),
         }
 
-        # Keep only the most recent 25 artifacts
         self.state["results"] = (self.state.get("results", []) + [result_entry])[-25:]
         self.state["last_updated"] = _now_iso()
         self._persist()
 
     def snapshot(self) -> Dict[str, Any]:
-        """
-        Return an in-memory copy.
-        """
-        return dict(self.state)
+        """Return a deep copy of the artifact state."""
+        return copy.deepcopy(self.state)
 
-# Singleton for the backend
+
 artifact_store = ArtifactStore()

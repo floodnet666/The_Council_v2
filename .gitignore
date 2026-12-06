@@ -5,16 +5,32 @@ __pycache__/
 .venv/
 .env
 .python-version
+.ruff_cache/
+.hypothesis/
+backend/.hypothesis/
 the_council.db
+the_council.db-shm
+the_council.db-wal
 backend/uploads/
 backend/the_council.db
+backend/the_council.db-shm
+backend/the_council.db-wal
 
-# Node
+# Backups & Local Logs
+*.bak
+*.bak_*
+*.backup_*
+logs/
+backend/llama_bench_*.log
+
+# Node / Frontend
 node_modules/
 .next/
 out/
 build/
 .DS_Store
+frontend/playwright-report/
+frontend/test-results/
 
 # IDE
 .vscode/
@@ -23,9 +39,10 @@ build/
 
 # Council v2 Specific
 debug_data.csv
+test_infer.csv
 output.txt
 test_output.txt
 verify_*.py
 extract_pdf.py
 debug_error.py
-backend/online_shoppers.csv 
+backend/online_shoppers.csv

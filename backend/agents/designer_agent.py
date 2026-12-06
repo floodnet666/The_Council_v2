@@ -1,85 +1,141 @@
-from typing import Dict, Any
+from typing import Any, Dict, List, Optional
+import polars as pl
 from langchain_core.messages import AIMessage
-from engines.llm_engine import llm_engine
+
+from engines.chart_mapper import map_plan_to_chart_schema, sort_dataframe_for_chart
 from engines.data_engine import DataEngine
-from engines.visualization_engine import VisualizationEngine
-from engines.query_engine import QueryEngine
+from engines.llm_engine import llm_engine
 from schemas.operations import ChartSchema
+from schemas.query_plan import QueryPlan
 from utils.json_utils import safe_json_dumps
+from utils.language_utils import detect_language, format_chart_description, get_localized_text
+from utils.logging_config import logger
+
 
 class DesignerAgent:
-    def __init__(self, data_engine: DataEngine, viz_engine: VisualizationEngine):
-        self.llm = llm_engine.get_llm()
+    def __init__(self, data_engine: DataEngine, viz_engine: Any = None, llm_client=None):
+        self.llm = llm_client or llm_engine.get_llm()
         self.data_engine = data_engine
         self.viz_engine = viz_engine
-        self.query_engine = QueryEngine()
 
-    async def run(self, message: str, active_file: str = None, aggregated_data: list = None) -> Dict[str, Any]:
+    async def run(
+        self,
+        message: str,
+        active_file: Optional[str] = None,
+        aggregated_data: Optional[List[Dict[str, Any]]] = None,
+        query_plan_dict: Optional[Dict[str, Any]] = None,
+        existing_visual_schema: Optional[Dict[str, Any]] = None,
+        language: Optional[str] = None,
+    ) -> Dict[str, Any]:
+        eff_lang = language or detect_language(message)
         if not active_file:
             return {
-                "messages": [AIMessage(content="I need a dataset to create a chart. Please upload a file first.", name="designer")]
+                "messages": [AIMessage(content=get_localized_text(eff_lang, "no_active_file_designer"), name="designer")]
             }
-            
-        # Ensure data is loaded
-        if self.data_engine.df is None or self.data_engine.metadata.get("source") != active_file:
-            success = self.data_engine.load_data(active_file)
-            if not success:
+
+        if self.data_engine.df is None or self.data_engine.metadata.get("original_source") != active_file:
+            if not self.data_engine.load_data(active_file):
                 return {
                     "messages": [AIMessage(content=f"Could not load data from {active_file}.", name="designer")]
                 }
-        
-        # Configure QueryEngine
-        self.query_engine.set_dataframe(self.data_engine.df)
-        
+
         try:
-            # Proteção Anti-Crash de payload para a UI: Truncar se o Analyst retornar linhas puras massivas
-            if aggregated_data and len(aggregated_data) > 1000:
-                aggregated_data = aggregated_data[:1000]
+            capped_data = aggregated_data[:1000] if aggregated_data else None
 
-            # Coleta uma amostra de dados para contexto do LLM
-            if aggregated_data:
-                sample_data = aggregated_data[:3]
-                available_columns = list(aggregated_data[0].keys()) if len(aggregated_data) > 0 else []
+            # Fast deterministic path: zero extra LLM calls when Analyst already produced QueryPlan + data
+            if existing_visual_schema and capped_data:
+                cols = set(capped_data[0].keys())
+                ctype = existing_visual_schema.get("chart_type")
+                x_ok = existing_visual_schema.get("x_axis") in cols
+                y_axis = existing_visual_schema.get("y_axis")
+                y_ok = (y_axis is None and ctype == "histogram") or (y_axis in cols)
+                c_axis = existing_visual_schema.get("color_by")
+                c_ok = (c_axis is None) or (c_axis in cols)
+                z_axis = existing_visual_schema.get("z_axis")
+                z_ok = (z_axis is None) or (z_axis in cols)
+                if x_ok and y_ok and c_ok and z_ok:
+                    desc = format_chart_description(
+                        eff_lang,
+                        ctype,
+                        z_axis or y_axis or existing_visual_schema["x_axis"],
+                        existing_visual_schema["x_axis"],
+                    )
+                    return {
+                        "messages": [AIMessage(content=desc, name="designer")],
+                        "visual_schema": existing_visual_schema,
+                        "raw_data_context": capped_data,
+                    }
+
+            if capped_data:
+                df_for_chart = pl.DataFrame(capped_data)
+                plan = QueryPlan.model_validate(query_plan_dict) if query_plan_dict else None
+                mapped = map_plan_to_chart_schema(plan, df_for_chart, message)
+                if mapped:
+                    sorted_df = sort_dataframe_for_chart(df_for_chart, mapped)
+                    out_data = sorted_df.to_dicts() if sorted_df is not df_for_chart else capped_data
+                    desc = format_chart_description(
+                        eff_lang,
+                        mapped["chart_type"],
+                        mapped.get("z_axis") or mapped.get("y_axis") or mapped["x_axis"],
+                        mapped["x_axis"],
+                    )
+                    return {
+                        "messages": [AIMessage(content=desc, name="designer")],
+                        "visual_schema": mapped,
+                        "raw_data_context": out_data,
+                    }
+                sample_data = capped_data[:3]
+                available_columns = list(capped_data[0].keys())
             else:
-                try:
-                    sample_data = self.data_engine.df.head(3).collect().to_dicts()
-                    available_columns = self.data_engine.df.columns
-                except Exception:
-                    sample_data = []
-                    available_columns = []
+                sample_data = self.data_engine.df.head(3).collect(engine="streaming").to_dicts()
+                available_columns = self.data_engine.df.collect_schema().names()
 
-            # 2. Usar LLM estruturado para extrair a intenção visual
-            prompt = f"""
-            Você é um Designer Agent. Sua função é mapear a requisição de visualização do usuário para um ChartSchema rígido.
-            
-            Colunas Disponíveis: {available_columns}
-            Dados Amostrais (RAG): {safe_json_dumps(sample_data, indent=2)}
-            
-            Requisição: "{message}"
-            
-            Retorne o ChartSchema correspondente para renderização nativa.
-            """
-            
-            llm_structured = self.llm.with_structured_output(ChartSchema)
-            chart_config = await llm_structured.ainvoke(prompt)
-            
-            # 3. Gerar descrição simples
-            desc_prompt = f"""
-            Você é o Designer Agent. Foi gerada uma configuração de gráfico: {chart_config.model_dump()}.
-            Crie uma descrição fluida e breve (1 frase) sobre o que este visualizador demonstra.
-            """
-            try:
-                description = (await self.llm.ainvoke(desc_prompt)).content
-            except:
-                description = "Aqui está a visualização solicitada baseada nos seus dados."
-                
-            return {
-                "messages": [AIMessage(content=description, name="designer")],
-                "visual_schema": chart_config.model_dump()
-            }
-            
-        except Exception as e:
-            return {
-                "messages": [AIMessage(content=f"I encountered an error while designing your chart: {e}", name="designer")]
-            }
+            schema = ChartSchema.model_json_schema()
+            if available_columns:
+                schema["properties"]["x_axis"]["enum"] = available_columns
+                schema["properties"]["y_axis"]["enum"] = available_columns
 
+            prompt = (
+                "Map the visualization request to ChartSchema JSON using ONLY columns from Available Columns.\n"
+                f"Available Columns: {available_columns}\n"
+                f"Sample Rows: {safe_json_dumps(sample_data)}\n"
+                f'Request: "{message}"'
+            )
+            res = await self.llm.generate_structured(
+                prompt=prompt,
+                schema_cls=ChartSchema,
+                json_schema=schema,
+                enable_thinking=False,
+                temperature=0.0,
+            )
+            if res.parsed is None:
+                return {
+                    "messages": [AIMessage(content=get_localized_text(eff_lang, "chart_map_error"), name="designer")]
+                }
+
+            chart_cfg = res.parsed.model_dump()
+            x_bad = chart_cfg["x_axis"] not in available_columns
+            y_bad = chart_cfg.get("y_axis") is not None and chart_cfg["y_axis"] not in available_columns
+            if x_bad or y_bad:
+                return {
+                    "messages": [AIMessage(content=get_localized_text(eff_lang, "chart_cols_missing"), name="designer")]
+                }
+
+            desc = format_chart_description(
+                eff_lang,
+                chart_cfg["chart_type"],
+                chart_cfg.get("z_axis") or chart_cfg.get("y_axis") or chart_cfg["x_axis"],
+                chart_cfg["x_axis"],
+            )
+            out: Dict[str, Any] = {
+                "messages": [AIMessage(content=desc, name="designer")],
+                "visual_schema": chart_cfg,
+            }
+            if capped_data is not None:
+                out["raw_data_context"] = capped_data
+            return out
+        except Exception as exc:
+            logger.error(f"[DesignerAgent Error] {exc}")
+            return {
+                "messages": [AIMessage(content=f"I encountered an error while designing your chart: {exc}", name="designer")]
+            }

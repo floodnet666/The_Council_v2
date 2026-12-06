@@ -1,105 +1,54 @@
-# System Updates Breakdown: The Council 2.0
+# Detalhamento das Atualizações Arquiteturais — The Council 2.0
 
-Comprehensive details of recent features added to synchronize backend intelligence processing with immediate front-end rendering caches.
-
----
-
-## 1. Backend Core Dynamics (`backend/engines/`)
-
-### 📌 `data_engine.py`
--   **[ADD]** **Static Global Cache**: Added `_global_lazy_df`, `_global_scanned_file`, and `_global_ctx` static attributes to use singletons for avoiding 3GB+ CSV file reloading setups locks dynamic nodes requests isolated session setups.
--   **[ADD]** **Date Format Casting Auto-Parse Sandbox Sample**: Added `_detect_date_format` and `_parse_date_expr` using sample list `strptime` detection loops maps absolute format layouts structures instead safe `to_date` casting heuristics triggers.
--   **[ADD]** **Auto Column Derivation Nodes sets logic templates layout configurations triggers parameters parameters constraints settings setup setup settings options**: added immediate structural column generation rules mapping datasets dimensions over automatic derivation nodes triggers:
-    -   Date metrics: `ano` (Year), `mes_ano` (Month-Year), `dia_semana_idx`.
-    -   Volume metrics: `vendas` derived if "qty" and "price" features are detected sequentially.
--   **[ADD]** **Execute SQL**: Added `.execute_sql(query)` invoking `pl.SQLContext` aggregates frameworks execution safety safety bounded limits lock limit thresholds constraints parameters safely.
--   **[ADD]** **Execute Python Code Sandbox Execution Triggers locks lockdowns thresholds setups**: `.execute_python(code)` executing sandbox execution paths passing `pl`, `np`, `MinMaxScaler`, `KMeans`, `LinearRegression` libraries models setup setups locked down sandboxed outputs triggers limits safely.
-
-### 📌 `query_engine.py`
--   **[ADD]** **Synonyms Dynamic Translations mapping maps Portuguese terms headers triggers setups constraints setups settings templates parameters options settings layouts structures rules layouts templates parameters constraints setups**: added `column_synonyms` sets to bridge Portuguese prompt names mapping accurate datasets columns headers schemas.
--   **[ADD]** **Top N Per Group Window metric partition algorithms nodes layout setup settings configuration setup settings parameters options**: added automatic metric layouts `.execute_top_n_per_group(query)` utilizing `.rank("desc").over(group_col)` constructs frameworks algorithms answers frameworks answer benchmarks aggregates thresholds safety locks.
--   **[ADD]** **Lazy Describe Aggregation setup configuration setups settings parameters constraints templates options setups**: refactored descriptions into lazy sum counts framing safety bounds processing safety thresholds bounded sets framework constructs framework aggregates locks lock down thresholds constraints parameter boundaries sets memory safety frameworks safely.
+Consolidação técnica das evoluções implementadas desde a migração para a arquitetura determinística baseada em IR Polars.
 
 ---
 
-## 2. Workspace Workflow & Graph Configuration (`backend/workflow/`)
+## 1. Overhaul IR Polars Tipado, GBNF & `llama-server.exe` (2026-12-04)
 
-### 📌 `graph.py`
--   **[ADD]** **ReportingAgent Node Pipeline flow configurations setup settings layouts**: added executive summary analysis generation routes routing nodes transitions transitions routes transitions path configurations limits thresholds lock outputs lockdowns thresholds safes responsibly safely.
--   **[ADD]** **Memory singleton references layout setup setup specifications nodes limits parameters parameters constraints settings models specifications criteria rules layouts**: refactored node initializers calling imports singletons `engines.memory_engine` rather locally local scoped graph wrappers frameworks safes safes securely.
-
-### 📌 `main.py`
--   **[ADD]** **Warmup singleton memory loading initial caches caches**: added `lifespan` handler triggers buffering loads setup loads buffer saves frames threshold loads buffers threshold safes securely safely.
--   **[ADD]** **Safety Timeout lock lockdowns boundaries thresholds constraints parameter setups setup specifications nodes limits**: added `asyncio.wait_for(..., timeout=42.0)` bounded thresholds triggers safeguards infinity runs worker timeouts limits parameter structures structural layout setups parameters constraints setups settings safely securely.
-
----
-
-## 3. Frontend Component Ecosystem (`frontend/components/`)
-
-### 📌 `DataTable.tsx`
--   **[FIX]** Parsing safeguards wrapping single-unit aggregates sets (`{"sum": 100}`) mapping array wraps `[results]` safety prevents crashing crash prevent parameters thresholds restraints securely safely.
-
-### 📌 `ChatInterface.tsx`
--   **[ADD]** Immediate upload feedback labels loops loaders setups loaders locks lockdown disabled buttons uploads frames thresholds triggers disables uploads locked locking lockdowns safes responsibly safely lock disabled uploading locked loaders disabled button safeguards locked.
+- **Substituição de `ChatOllama` por `LlamaCppClient`** (`backend/engines/llm_engine.py`): cliente assíncrono via `httpx` para `llama-server.exe` (`llama.cpp b12977`, porta `8089`), adotando `MiniCPM5-15B-A2.5B-IQ4_XS` com `response_format` (`json_schema`), suporte opcional a gramática GBNF (`grammar_builder.py`), `temperature=0.0` e limpeza de blocos `<think>...</think>`.
+- **IR Relacional (`schemas/query_plan.py` + `engines/polars_compiler.py`)**: substituição de SQL livre por `QueryPlan` validado em Stage A e compilado diretamente em `pl.LazyFrame`, com diagnóstico Stage B de relaxamento de predicados em consultas vazias.
+- **Segurança & Higiene no `DataEngine` e `SemanticEngine`**:
+  - Remoção definitiva do método `execute_python()` (risco de RCE) e de stubs legados.
+  - Migração de `.collect(streaming=True)` para `.collect(engine="streaming")`.
+  - Correção de limpeza monetária com `literal=True`, fronteiras de palavra (`(?:^|_)...(?:_|$)`) nos padrões semânticos e proteção de anos inteiros (`1900..2100`) contra conversão indevida para `pl.Date`.
+  - Sanitização rigorosa de JSON (`backend/utils/json_utils.py`: `NaN`/`Inf` → `None`, `allow_nan=False`).
+- **Benchmark IR (25 questões)**: `MiniCPM5-15B-A2.5B-IQ4_XS` alcançou **24/25 (96,0%)**, **100%** schema válido na 1ª tentativa e **5/5** determinismo (`backend/benchmark_ir_comparison.md`).
 
 ---
 
-## 4. Project Configuration (`.gemini.md`)
+## 2. Datas Relativas, Bounds Globais > 500 MB & Multilíngue Estrito (2026-12-04)
 
--   **[ADD]** **Execution Directive**: Added rules instructing execution frameworks to STRICTLY use `uv run <script.py>` for all standalone or workspace Python execution runs to eliminate direct `python` or global virtualenv dependency anomalies.
-
----
-
-## 5. Analyst Agent Evaluation Integrity (`backend/agents/`)
-
-### 📌 `analyst_agent.py`
-- **[FIX]** **Strict Dictionary Verification**: Replaced truthiness condition checks such as `if result:` with safe `isinstance(result, dict)` on node endpoints to guarantee upstream LazyFrame leaks don't trigger boolean context ambiguity crashes.
-- **[FIX]** **Safe List/Dict Item Recovery**: Removed `or` operators inside lines 115 and 199 (e.g., `a.get("results") or a.get("data")`) that inadvertently triggered implicit truthiness evaluations (`bool(lazyframe)`) on stream variables. Replaced with explicit `is None` conditional branches to secure fallbacks flawlessly.
-- **[MODIFY]** **Prompt Prompt Guideline**: Injected static rule guidelines preventing typical `.not_null()` expressions hallucinations triggering `AttributeError` loops during correlation queries framing.
-
-## 6. Deterministic Fallbacks Immunity (`backend/engines/`)
-
-### 📌 `query_engine.py`
-- **[FIX]** **Fallback Frame Constraints**: Injected strict `isinstance(result, dict)` guard inside `execute_query` metadata updater, preventing execution pipeline unwrappings triggering ambiguous LazyFrame exception flows downstream inside the Analyst wrapper responsibly.
-
+- **Operadores Temporais Relativos**: adição de `last_n_months` e `last_n_days` em `FilterSpec`, `grammar_builder.py` e `polars_compiler.py`, com pré-cálculo via streaming `pl.col(c).max().dt.offset_by(...)`.
+- **Bounds Globais Streaming (`data_engine.py`)**: arquivos `> 500 MB` (ex.: `Liquor_Sales.csv`, 4,77 GB / 19,6M linhas) executam passada streaming global para apurar contagem real de linhas e intervalo completo `[min_date..max_date]` sem truncar na amostra de 10k.
+- **Guarda Stage B Anti-Dump (`analyst_agent.py`)**: detecta consultas analíticas/Top-N sem agregação ou limite e aciona 1 reparo dirigido.
+- **Módulo Multilíngue (`backend/utils/language_utils.py`)**: detecção por turno (`pt`, `it`, `en`, `es`, `fr`, `de`) removendo identificadores `snake_case` antes da classificação, com prompts e mensagens localizados propagados por todo o grafo.
 
 ---
 
-## 7. Bug Fixes - LazyFrame Truth Value & NameError (2026-03-19)
+## 3. `DecisionEngine` (`THX-01` CPU), `CompositeQueryPlan` & Decomposição Dependente (2026-12-04)
 
-### 📌 `data_engine.py`
-- **[FIX]** **LazyFrame Boolean Ambiguity**: Changed the return value of `load_data` from `self.df` to `True` when addressing a static global cache hit (line 98). 
-  - **Before**: `return self.df` (returned a `LazyFrame`)
-  - **After**: `return True` (returns a `boolean`)
-  - **Reason**: O chamador (`AnalystAgent.run()`) avaliava o retorno com `if not success:`, o que dispara implicitamente `bool(LazyFrame)` gerando `TypeError: the truth value of a LazyFrame is ambiguous`. Retornar `True` previne esse crash mantendo o fluxo correto.
+- **`DecisionEngine` (`backend/engines/decision_engine.py`)**: carrega `doofz/THX-01` em CPU (`0 MB` VRAM) no `lifespan` do FastAPI para `route_intent`, `classify_query` e verificação de alinhamento; implementa poda léxica multilíngue `< 2 ms` com tags de desambiguação e tolerância a typos (`difflib` + NFKD).
+- **`CompositeQueryPlan` & `StepFilterSpec`**: suporta 1 a 4 passos nomeados (`NamedQueryStep`), filtros dependentes entre passos (`step_filters`) e comparação determinística de rankings (`RankComparisonSpec` + `overlap_details`).
+- **Consolidação Canônica no Servidor**: `normalize_case=True` fixado no servidor (removido do JSON Schema mutável pelo LLM) e `_canonical_text_expr` normalizando espaços, caixa e diacríticos latinos em `group_by` e filtros (`eq`/`contains_ci`).
+- **Higiene de Dados Sujos & Abstenção**: sentinelas `_DIRTY_NULL_VALUES`, tolerância numérica `>= 80%`, parsing combinado de datas via `pl.coalesce()`, abstenção estruturada via `unanswerable_reason` e supressão de `top1_share_pct`/`top3_share_pct` em `stats_dossier.py` quando `truncated_by_limit=True`.
+- **Benchmark Permanente 8 Eixos (`k=3`)**: **8/8 PASS**, `Pass^3 = True` em PT/IT/EN/Typos, Grounding **15/15**, `0` timeouts (`backend/benchmark_reliability_report.md`).
 
 ---
 
-## 8. Arquitetura Determinística e Falso Positivo (2026-03-19)
+## 4. Expansão de Gráficos (4 → 12 Tipos Plotly) & Auditoria Visual (2026-12-04 / 2026-12-05)
 
-### 📌 `workflow/state.py`
-- **[MODIFY]** **AgentState**: Adicionado `raw_data_context` (Dict) e `visual_schema` (Dict) para isolar dados brutos do diálogo de texto fluido.
+- **Contrato Unificado (`query_plan.py`, `operations.py`, `grammar_builder.py`, `chart_mapper.py`, `ChartRenderer.tsx`)**:
+  - 12 tipos suportados: `bar`, `horizontal_bar`, `grouped_bar`, `stacked_bar`, `line`, `area`, `pie`, `donut`, `scatter`, `histogram`, `box` e `heatmap`.
+  - Novos campos em `ChartSchema`: `color_by`, `z_axis`, `orientation`, `barmode`, `x_scale`, `y_scale`.
+  - Ordenação cronológica ascendente garantida no servidor via `sort_dataframe_for_chart()` para `line`/`area`.
+  - Guarda Stage B impedindo agregação indevida em gráficos de distribuição (`box`/`histogram`).
+- **Bateria Verificada de 10 Tipos (`run_chart_10_types_benchmark.py`)**: **10/10 (100,0%) PASS** com `p50 = 11,83s`, `max = 18,33s` e renderização automática de 10 PNGs de auditoria via Plotly + Kaleido (`backend/benchmark_charts_10_report.md`).
 
-### 📌 `schemas/operations.py` [NEW]
-- **[ADD]** **PolarsOperation (Pydantic)**: Criada a AST estrita para mapear intenções do LLM para operações determinísticas Polars (`aggregation`, `group_by`, `top_n`), banindo Regex.
+---
 
-### 📌 `engines/query_engine.py`
-- **[MODIFY]** **execute_deterministic_operation**: Reescrevido para ler exclusivamente o objeto `PolarsOperation` e executar chamadas nativas do Polars, removendo dependência de Regex Text-Search.
+## 5. Frontend *Enterprise Minimalist Dark* (WCAG AA), Lint Zero & Launchers
 
-### 📌 `agents/analyst_agent.py`
-- **[MODIFY]** **run_conversational**: Refatorado para fluxo em 3 etapas:
-    1. `_extract_deterministic_intent`: Bind LLM + Pydantic para preencher `PolarsOperation`.
-    2. Execução Determinística via QueryEngine.
-    3. `_generate_fluid_explanation`: Geração de texto humano livre de JSON.
-
-### 📌 `workflow/graph.py`
-- **[ADD]** **reflection_node**: Nó de segurança cíclico que valida se o AnalystAgent vazou JSON na resposta. Se detectar sintaxe `{}` ou `[]`, força a reescrita antes da saída.
-
-### 📌 `main.py`
-- **[MODIFY]** **/chat endpoint**: Atualizado para retornar `visual_data` incorporando `raw_data_context` separado de `response`, fixando o contrato de API.
-
-
-### 📌 `query_engine.py`
-- **[FIX]** **execute_group_by NameError**: Moveu a definição de `schema = self.df.collect_schema()` para o início do método `execute_group_by`.
-  - **Before**: `schema` era passado para `_extract_filter_expr(..., schema=schema)` antes de ser definido.
-  - **After**: `schema` é avaliado logo no início, eliminando o `NameError` durante agrupamentos.
+- **Acessibilidade e Responsividade (`frontend/`)**: token `--color-neon-blue`, contraste WCAG AA ≥ 4.5:1 (`placeholder-zinc-400`, `text-zinc-400`), `aria-label` e alvos de toque `>= 44×44px` em `ChatInterface.tsx`, drawer de navegação móvel em `app/page.tsx` e tipagem estrita TypeScript (`0` erros em `tsc --noEmit` e `npm run build`).
+- **Qualidade Contínua**: `ruff check --select F,E9,B` com `0` erros e suíte offline `pytest` com **73 passed**.
+- **Launchers 1-Clique (`scripts/`)**: `launch_the_council.bat`, `stop_the_council.bat` e `start_llama_council.ps1`.
